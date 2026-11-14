@@ -1,22 +1,104 @@
 package ch.hftm;
 
-import ch.hftm.data.User;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+
+import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
+import ch.hftm.data.Semester;
+import ch.hftm.data.User;
 
 public class DBAccess {
-    
+
+    private static Connection connect() throws SQLException {
+        return DriverManager.getConnection("jdbc:sqlite:src/main/resources/DB/marks.db");
+    }
 
     public static User saveMark(User user, Mark mark) {
         // note speichern
 
-        return reload(user);
+        return reload(user.getId());
     }
 
+    public static User reload(Integer userId) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT u.id AS user_id, u.username, ");
+        sb.append("       s.id AS semester_id, s.name AS semester_name, ");
+        sb.append("       c.id AS course_id, c.number AS course_number, c.name AS course_name, ");
+        sb.append("       m.id AS mark_id, m.exam, m.mark, m.weight ");
+        sb.append("FROM user u ");
+        sb.append("LEFT JOIN semester s ON s.user_fk = u.id ");
+        sb.append("LEFT JOIN course c ON c.semester_fk = s.id ");
+        sb.append("LEFT JOIN mark m ON m.course_fk = c.id ");
+        sb.append("WHERE u.id = ? ");
+        sb.append("ORDER BY s.id, c.id, m.id");
 
-    public static User reload(User user) {
-        // benutzer mit allen Noten aus der Datenbank laden
+        try (Connection conn = connect(); PreparedStatement stmt = conn.prepareStatement(sb.toString())) {
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
 
-        return user;
+            User user = null;
+            Map<Integer, Semester> semesters = new HashMap<>();
+            Map<Integer, Course> courses = new HashMap<>();
+
+            while (rs.next()) {
+                if (user == null) {
+                    user = new User();
+                    user.setId(rs.getInt("user_id"));
+                    user.setUsername(rs.getString("username"));
+                }
+
+                Integer semesterId = getNullableInt(rs, "semester_id");
+                if (semesterId != null) {
+                    Semester semester = semesters.get(semesterId);
+                    if (semester == null) {
+                        semester = new Semester();
+                        semester.setId(semesterId);
+                        semester.setName(rs.getString("semester_name"));
+                        semesters.put(semesterId, semester);
+                        user.getSemester().add(semester);
+                    }
+
+                    Integer courseId = getNullableInt(rs, "course_id");
+                    if (courseId != null) {
+                        Course course = courses.get(courseId);
+                        if (course == null) {
+                            course = new Course();
+                            course.setId(courseId);
+                            course.setNumber(rs.getString("course_number"));
+                            course.setName(rs.getString("course_name"));
+                            courses.put(courseId, course);
+                            semester.getCourses().add(course);
+                        }
+
+                        Integer markId = getNullableInt(rs, "mark_id");
+                        if (markId != null) {
+                            Mark mark = new Mark();
+                            mark.setId(markId);
+                            mark.setExam(rs.getString("exam"));
+                            mark.setMark(rs.getDouble("mark"));
+                            mark.setWeight(rs.getDouble("weight"));
+                            mark.setCourse(course);
+                            course.getMarks().add(mark);
+                        }
+                    }
+                }
+            }
+            return user;
+        } catch (SQLException e) {
+            System.out.println("Failed to load tasks from the database " + e);
+            return null;
+        }
+    }
+
+    private static Integer getNullableInt(ResultSet rs, String column) throws SQLException {
+        int value = rs.getInt(column);
+        return rs.wasNull() ? null : value;
     }
 
 }
