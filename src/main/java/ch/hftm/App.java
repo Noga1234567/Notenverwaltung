@@ -16,6 +16,7 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
+    private static  MarkManagementClient client;
 
     public static void main(String[] args) {
         launch();
@@ -24,6 +25,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {        
         
+        client = new MarkManagementClient("localhost", 1234);
         scene = new Scene(loadFXML("primary"), 640, 480);
         stage.setScene(scene);
         stage.show();
@@ -39,4 +41,9 @@ public class App extends Application {
         return fxmlLoader.load();
     }
 
+public static MarkManagementClient getClient() {
+    return client;
 }
+
+}
+

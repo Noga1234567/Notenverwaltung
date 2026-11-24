@@ -1,9 +1,10 @@
 package ch.hftm.data;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Semester {
+public class Semester implements Serializable {
     private int id;
     private String name;
 

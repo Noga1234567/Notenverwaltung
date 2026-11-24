@@ -1,5 +1,7 @@
 package ch.hftm;
 
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -36,8 +38,15 @@ public class MarkManagementServer {
             }
             while(true){
                 Socket socket = server.accept();
-                // sayHelloClient(socket);
-                socket.close();
+                ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
+                ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
+                
+                String request = (String) in.readObject();
+                System.out.println("Received request: " + request);
+                User u = DBAccess.reload(1);
+                out.writeObject(u);
+                out.flush();
+               
             }
             
         } catch (Exception e) {

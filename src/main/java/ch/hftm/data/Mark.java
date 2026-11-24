@@ -1,7 +1,8 @@
 package ch.hftm.data;
 
+import java.io.Serializable;
 
-public class Mark {
+public class Mark implements Serializable {
 
     private int id;
     private String exam;
