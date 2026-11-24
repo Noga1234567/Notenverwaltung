@@ -42,8 +42,10 @@ public class MarkManagementServer {
                 ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
                 
                 String request = (String) in.readObject();
+                String username = (String) in.readObject();
+                int userId = DBAccess.findUserIdByUsername(username);
                 System.out.println("Received request: " + request);
-                User u = DBAccess.reload(1);
+                User u = DBAccess.reload(userId);
                 out.writeObject(u);
                 out.flush();
                

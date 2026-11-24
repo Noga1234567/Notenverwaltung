@@ -18,7 +18,36 @@ public class DBAccess {
     private static Connection connect() throws SQLException {
         return DriverManager.getConnection("jdbc:sqlite:src/main/resources/DB/marks.db");
     }
-
+    public static int findUserIdByUsername(String username) {
+        String sql = "SELECT id FROM user WHERE username = ?";
+        try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("id");
+            }
+        } catch (SQLException e) {
+            System.out.println("Failed to find user by username: " + e.getMessage());
+        }
+        
+        return insertUser(username); // Insert the user if not found
+        
+        
+    }
+    private static int insertUser(String username) {
+        String sql = "INSERT INTO user(username) VALUES(?) RETURNING id";
+        try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                // User inserted successfully
+                return rs.getInt("id");
+            }
+        } catch (SQLException e) {
+            System.out.println("Failed to insert user: " + e.getMessage());
+        }
+        return -1; // Return -1 if user not found
+    }
     public static User saveMark(User user, Mark mark) {
         // note speichern
 
