@@ -24,12 +24,21 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {        
-        
-        client = new MarkManagementClient("localhost", 1234);
-        scene = new Scene(loadFXML("primary"), 640, 480);
+        try {
+            client = new MarkManagementClient("localhost", 1234);
+        } catch (IOException e) {
+            System.out.println("Fehler beim Verbinden mit dem Server: " + e.getMessage());
+        }
+        scene = new Scene(loadFXML("login"), 640, 480);
         stage.setScene(scene);
         stage.show();
-        
+    }
+
+    @Override
+    public void stop() throws Exception {
+        if (client != null)
+            client.close();
+        super.stop();
     }
 
     static void setSceneRoot(String fxml) throws IOException {
