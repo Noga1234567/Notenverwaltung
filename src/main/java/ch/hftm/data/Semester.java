@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Semester implements Serializable {
+public class Semester extends TreeEntry implements Serializable {
     private int id;
     private String name;
 
@@ -32,6 +32,11 @@ public class Semester implements Serializable {
 
     public void setCourses(List<Course> courses) {
         this.courses = courses;
+    }
+
+    @Override
+    public String getDetails() {
+        return name;
     }
 
 }

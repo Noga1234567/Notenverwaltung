@@ -2,7 +2,7 @@ package ch.hftm.data;
 
 import java.io.Serializable;
 
-public class Mark implements Serializable {
+public class Mark extends TreeEntry implements Serializable {
 
     private int id;
     private String exam;
@@ -48,5 +48,10 @@ public class Mark implements Serializable {
 
     public void setCourse(Course course) {
         this.course = course;
+    }
+
+    @Override
+    public String getDetails() {
+        return exam + ": " + mark;
     }
 }

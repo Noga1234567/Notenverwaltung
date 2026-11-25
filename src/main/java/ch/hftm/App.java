@@ -1,14 +1,13 @@
 package ch.hftm;
 
+import java.io.IOException;
+
+import ch.hftm.data.User;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 /**
  * JavaFX App
@@ -17,6 +16,8 @@ public class App extends Application {
 
     private static Scene scene;
     private static  MarkManagementClient client;
+
+    private static User user;
 
     public static void main(String[] args) {
         launch();
@@ -50,9 +51,17 @@ public class App extends Application {
         return fxmlLoader.load();
     }
 
-public static MarkManagementClient getClient() {
-    return client;
-}
+    public static MarkManagementClient getClient() {
+        return client;
+    }
+
+    public static User getUser() {
+        return user;
+    }
+
+    public static void setUser(User user) {
+        App.user = user;
+    }
 
 }
 
