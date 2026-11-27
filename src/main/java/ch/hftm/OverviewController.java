@@ -1,11 +1,14 @@
 package ch.hftm;
 
+import java.io.IOException;
+
 import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.TreeEntry;
 import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.control.TreeCell;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeView;
@@ -16,11 +19,15 @@ import javafx.util.Duration;
 public class OverviewController {
 
     @FXML
+    private Label welcomeTxt;
+
+    @FXML
     private TreeView<TreeEntry> tree;
 
     @FXML
     public void initialize() {
 
+        welcomeTxt.setText("Welcome " + App.getUser().getUsername());
         TreeItem<TreeEntry> root = new TreeItem<>(new TreeEntry() {
             @Override
             public String getDetails() {
@@ -83,4 +90,10 @@ public class OverviewController {
         tree.setRoot(root);
     }
     
+    @FXML
+    private void logout() throws IOException {
+        App.setUser(null);
+        App.setSceneRoot("login");
+    }
+
 }

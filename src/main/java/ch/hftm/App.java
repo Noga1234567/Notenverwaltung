@@ -2,6 +2,7 @@ package ch.hftm;
 
 import java.io.IOException;
 
+import ch.hftm.data.TreeEntry;
 import ch.hftm.data.User;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -18,6 +19,8 @@ public class App extends Application {
     private static  MarkManagementClient client;
 
     private static User user;
+
+    private static TreeEntry editObject;
 
     public static void main(String[] args) {
         launch();
@@ -61,6 +64,14 @@ public class App extends Application {
 
     public static void setUser(User user) {
         App.user = user;
+    }
+
+    public static TreeEntry getEditObject() {
+        return editObject;
+    }
+
+    public static void setEditObject(TreeEntry editObject) {
+        App.editObject = editObject;
     }
 
 }

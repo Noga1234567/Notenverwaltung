@@ -8,7 +8,6 @@ public class Mark extends TreeEntry implements Serializable {
     private String exam;
     private double mark;
     private double weight;
-    private Course course;
 
     public int getId() {
         return id;
@@ -40,14 +39,6 @@ public class Mark extends TreeEntry implements Serializable {
 
     public void setWeight(double weight) {
         this.weight = weight;
-    }
-
-    public Course getCourse() {
-        return course;
-    }
-
-    public void setCourse(Course course) {
-        this.course = course;
     }
 
     @Override
