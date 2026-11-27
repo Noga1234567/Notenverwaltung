@@ -17,7 +17,7 @@
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <GridPane id="gridSemester">
+      <GridPane fx:id="gridSemester" visible="false" managed="false">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -27,10 +27,10 @@
         </rowConstraints>
          <children>
             <Label text="Name" />
-            <TextField id="semesterTxt" GridPane.columnIndex="1" />
+            <TextField fx:id="semesterName" GridPane.columnIndex="1" />
          </children>
       </GridPane>
-      <GridPane id="gridCourse">
+      <GridPane fx:id="gridCourse" visible="false" managed="false">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -42,11 +42,11 @@
          <children>
             <Label text="Number" />
             <Label text="Name" GridPane.rowIndex="1" />
-            <TextField id="courseNumber" GridPane.columnIndex="1" />
-            <TextField id="courseName" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="courseNumber" GridPane.columnIndex="1" />
+            <TextField fx:id="courseName" GridPane.columnIndex="1" GridPane.rowIndex="1" />
          </children>
       </GridPane>
-      <GridPane id="gridMark">
+      <GridPane fx:id="gridMark" visible="false" managed="false">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -60,9 +60,9 @@
             <Label text="Exam" />
             <Label text="Mark" GridPane.rowIndex="1" />
             <Label text="Weight" GridPane.rowIndex="2" />
-            <TextField GridPane.columnIndex="1" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="markExam" GridPane.columnIndex="1" />
+            <TextField fx:id="markMark" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="markWeight" GridPane.columnIndex="1" GridPane.rowIndex="2" />
          </children>
       </GridPane>
    </children>

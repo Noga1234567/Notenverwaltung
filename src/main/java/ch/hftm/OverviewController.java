@@ -81,6 +81,13 @@ public class OverviewController {
                     } else if (e.getClickCount() == 2) {
                         singleClickTimer.stop();
                         System.out.println("Doppelklick auf " + cell.getItem().getDetails());
+                        App.setEditObject(cell.getItem());
+                        try {
+                            App.setSceneRoot("edit");
+                        } catch (IOException e1) {
+                            System.out.println("Edit page could not be found" + e1.getLocalizedMessage());
+                            e1.printStackTrace();
+                        }
                     }
                 }
             });

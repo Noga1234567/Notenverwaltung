@@ -1,7 +1,7 @@
 package ch.hftm.data;
 
 import java.io.Serializable;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Course extends TreeEntry implements Serializable {
@@ -10,7 +10,7 @@ public class Course extends TreeEntry implements Serializable {
     private String number;
     private String name;
 
-    private List<Mark> marks = new ArrayList<>();
+    private List<Mark> marks = new LinkedList<>();
 
     public int getId() {
         return id;
@@ -44,9 +44,18 @@ public class Course extends TreeEntry implements Serializable {
         this.marks = marks;
     }
 
+    public String getAverage() {
+        double totalWeightedMarks = marks.stream().mapToDouble(m -> m.getMark() * m.getWeight()).sum();
+        double totalWeight  = marks.stream().mapToDouble(m -> m.getWeight()).sum();
+        if (totalWeight > 0)
+            return String.format("%.2f", totalWeightedMarks / totalWeight);
+        return null;
+    }
+
     @Override
     public String getDetails() {
-        return (number != null ? number + " - " : "") + name;
+        String average = getAverage();
+        return (number != null ? number + " - " : "") + name + (average != null ? " (" + average + ")" : "");
     }
 
 }

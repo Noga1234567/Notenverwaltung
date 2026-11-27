@@ -1,14 +1,14 @@
 package ch.hftm.data;
 
 import java.io.Serializable;
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Semester extends TreeEntry implements Serializable {
     private int id;
     private String name;
 
-    private List<Course> courses = new ArrayList<>();
+    private List<Course> courses = new LinkedList<>();
 
     public int getId() {
         return id;

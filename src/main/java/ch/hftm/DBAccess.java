@@ -112,7 +112,6 @@ public class DBAccess {
                             mark.setExam(rs.getString("exam"));
                             mark.setMark(rs.getDouble("mark"));
                             mark.setWeight(rs.getDouble("weight"));
-                            mark.setCourse(course);
                             course.getMarks().add(mark);
                         }
                     }
