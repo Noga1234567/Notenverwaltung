@@ -8,6 +8,9 @@ Du kannst deine MainApp-Klasse direkt über die IDE starten oder folgenden Maven
 
     mvn javafx:run
 
+## Datenbankschema
+Der Einfachheit halber verwalten wir das Datenbankschema in DBeaver. Zur Referenz wird das DB-File `src/main/resources/DB/marks.db` auf Git getrackt. Das Schema ist im gleichen Ordner in der Datei `schema.sql` abgelegt. Beispieldaten können mit dem Script in `seed.sql` generiert werden. DBeaver SQL-Editor öffnen -> Script einfügen -> Execute SQL Script (Alt+X).
+
   
 ## Erzeugen einer Auslieferung
 Du kannst dein Projekt mit folgendem Befehl in ein auslieferbares Programm packen:  
