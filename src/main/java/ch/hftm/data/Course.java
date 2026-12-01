@@ -58,4 +58,14 @@ public class Course extends TreeEntry implements Serializable {
         return (number != null ? number + " - " : "") + name + (average != null ? " (" + average + ")" : "");
     }
 
+    @Override
+    public String getType() {
+        return "Course";
+    }
+
+    @Override
+    public String getTypeAndTitle() {
+        return "Course " + number + " - " + name;
+    }
+
 }

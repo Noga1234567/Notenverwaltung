@@ -31,7 +31,17 @@ public class OverviewController {
         TreeItem<TreeEntry> root = new TreeItem<>(new TreeEntry() {
             @Override
             public String getDetails() {
-                return "Alle";
+                return "All";
+            }
+
+            @Override
+            public String getType() {
+                return null;
+            }
+
+            @Override
+            public String getTypeAndTitle() {
+                return null;
             }
         });
         root.setExpanded(true);
@@ -47,7 +57,6 @@ public class OverviewController {
                 }
             }
         }
-
 
         tree.setCellFactory(tv -> {
             TreeCell<TreeEntry> cell = new TreeCell<>() {
@@ -74,19 +83,22 @@ public class OverviewController {
                     if (e.getClickCount() == 1) {
                         singleClickTimer.setOnFinished(ce -> {
                             TreeItem<TreeEntry> clicked = cell.getTreeItem();
+                            //TODO NG hier könnte man auskommentieren, dann würde nur die pfeil öffnen und beim anwählen kommen buttons für neues hinzufügen
                             if (clicked != null && !clicked.isLeaf())
                                 clicked.setExpanded(!clicked.isExpanded());
                         });
                         singleClickTimer.playFromStart();
                     } else if (e.getClickCount() == 2) {
                         singleClickTimer.stop();
-                        System.out.println("Doppelklick auf " + cell.getItem().getDetails());
-                        App.setEditObject(cell.getItem());
-                        try {
-                            App.setSceneRoot("edit");
-                        } catch (IOException e1) {
-                            System.out.println("Edit page could not be found" + e1.getLocalizedMessage());
-                            e1.printStackTrace();
+
+                        if (cell.getItem() != root.getValue()) {
+                            App.setEditObject(cell.getItem());
+                            try {
+                                App.setSceneRoot("edit");
+                            } catch (IOException e1) {
+                                System.out.println("Edit page could not be found" + e1.getLocalizedMessage());
+                                e1.printStackTrace();
+                            }
                         }
                     }
                 }

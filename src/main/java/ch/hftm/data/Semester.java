@@ -39,4 +39,14 @@ public class Semester extends TreeEntry implements Serializable {
         return name;
     }
 
+    @Override
+    public String getType() {
+        return "Semester";
+    }
+
+    @Override
+    public String getTypeAndTitle() {
+        return "Semester " + name;
+    }
+
 }

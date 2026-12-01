@@ -45,4 +45,14 @@ public class Mark extends TreeEntry implements Serializable {
     public String getDetails() {
         return exam + ": " + mark;
     }
+
+    @Override
+    public String getType() {
+        return "Mark";
+    }
+
+    @Override
+    public String getTypeAndTitle() {
+        return "Mark for Exam " + exam + " (" + mark + ")";
+    }
 }

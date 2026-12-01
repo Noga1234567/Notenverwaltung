@@ -1,13 +1,17 @@
 package ch.hftm;
 
 import java.io.IOException;
+import java.util.Optional;
 
 import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.TreeEntry;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonType;
 import javafx.scene.layout.GridPane;
 
 public class EditController {
@@ -73,23 +77,28 @@ public class EditController {
         }
     }
 
-    /* @FXML
-    private void login() throws IOException {
-        String username = usernameInput.getText();
-        if (username == null || username.isEmpty()) {
-            System.out.println("Benutzernamen leer");
-        } else {
-            User user = App.getClient().getUser(username);
-            System.out.println(user);
-            if (user != null) {
-                System.out.println("User found: " + user.getUsername() + " with ID: " + user.getId());
+    @FXML
+    private void onCancel() throws IOException {
+        App.setSceneRoot("overview");
+    }
 
-                App.setUser(user);
-                App.setSceneRoot("overview");
+    @FXML
+    private void onDelete() {
+        TreeEntry editObject = App.getEditObject();
+        Alert alert = new Alert(AlertType.CONFIRMATION);
+        alert.setTitle("Delete " + editObject.getType());
+        alert.setHeaderText(null);
+        alert.setContentText("Are you sure you want to delete the " + editObject.getTypeAndTitle() + "?");
 
-            } else {
-                System.out.println("User not found.");
-            }
+        Optional<ButtonType> answer = alert.showAndWait();
+        if (answer.isPresent() && answer.get() == ButtonType.OK) {
+            //TODO Löschen
         }
-    } */
+    }
+
+    @FXML
+    private void onSave() {
+        //TODO speichern
+    }
+
 }
