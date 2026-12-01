@@ -8,6 +8,7 @@ public class User implements Serializable {
 
     private int id;
     private String username;
+    private Integer currentSemesterId;
 
     private List<Semester> semester = new LinkedList<>();
 
@@ -25,6 +26,27 @@ public class User implements Serializable {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public Integer getCurrentSemesterId() {
+        return currentSemesterId;
+    }
+
+    public void setCurrentSemesterId(Integer currentSemesterId) {
+        this.currentSemesterId = currentSemesterId;
+    }
+
+    public Semester getCurrentSemester() {
+        if (currentSemesterId == null) {
+            return null;
+        }
+
+        for (Semester current : semester) {
+            if (current.getId() == currentSemesterId) {
+                return current;
+            }
+        }
+        return null;
     }
 
     public List<Semester> getSemester() {

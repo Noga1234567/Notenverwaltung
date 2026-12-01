@@ -77,6 +77,7 @@ public class DBAccess {
     public static User reload(Integer userId) {
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT u.id AS user_id, u.username, ");
+        sb.append("       u.current_semester_fk AS current_semester_id, ");
         sb.append("       s.id AS semester_id, s.name AS semester_name, ");
         sb.append("       c.id AS course_id, c.number AS course_number, c.name AS course_name, ");
         sb.append("       m.id AS mark_id, m.exam, m.mark, m.weight ");
@@ -100,6 +101,7 @@ public class DBAccess {
                     user = new User();
                     user.setId(rs.getInt("user_id"));
                     user.setUsername(rs.getString("username"));
+                    user.setCurrentSemesterId(getNullableInt(rs, "current_semester_id"));
                 }
 
                 Integer semesterId = getNullableInt(rs, "semester_id");
