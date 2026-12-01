@@ -48,10 +48,30 @@ public class DBAccess {
         }
         return -1; // Return -1 if user not found
     }
-    public static User saveMark(User user, Mark mark) {
-        // note speichern
 
-        return reload(user.getId());
+    public static boolean saveMark(
+            int userId, int markId, String exam, double mark, double weight) throws SQLException {
+        String sql = """
+            UPDATE mark
+            SET exam = ?, mark = ?, weight = ?
+            WHERE id = ?
+              AND course_fk IN (
+                  SELECT c.id
+                  FROM course c
+                  JOIN semester s ON s.id = c.semester_fk
+                  WHERE s.user_fk = ? )
+            """;
+
+        try (Connection connection = connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, exam);
+            statement.setDouble(2, mark);
+            statement.setDouble(3, weight);
+            statement.setInt(4, markId);
+            statement.setInt(5, userId);
+
+            return statement.executeUpdate() == 1;
+        }
     }
 
     public static User reload(Integer userId) {

@@ -1,4 +1,5 @@
 package ch.hftm;
+import ch.hftm.MarkManagementServer.UpdateMarkResult;
 
 import java.io.IOException;
 import java.util.Optional;
@@ -97,8 +98,47 @@ public class EditController {
     }
 
     @FXML
-    private void onSave() {
-        //TODO speichern
+    private void onSave() throws IOException {
+        if (!(App.getEditObject() instanceof Mark selectedMark)) {
+            showError("Das Speichern ist derzeit nur für Noten verfügbar.");
+            return;
+        }
+
+        double mark;
+        double weight;
+
+        try {
+            mark = Double.parseDouble(markMark.getText().trim().replace(',', '.'));
+            weight = Double.parseDouble(markWeight.getText().trim().replace(',', '.'));
+        } catch (NumberFormatException e) {
+            showError("Bitte gib für Note und Gewichtung eine Zahl ein.");
+            return;
+        }
+
+        UpdateMarkResult result;
+        try {
+            result = App.getClient().updateMark(
+                    selectedMark.getId(), markExam.getText(), mark, weight
+            );
+        } catch (IOException | ClassNotFoundException e) {
+            showError("Die Kommunikation mit dem Server ist fehlgeschlagen.");
+            return;
+        }
+
+        if (result.error() != null) {
+            showError(result.error());
+            return;
+        }
+
+        App.setUser(result.user());
+        onCancel();
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(AlertType.ERROR);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }

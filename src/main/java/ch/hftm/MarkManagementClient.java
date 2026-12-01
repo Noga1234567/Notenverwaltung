@@ -1,4 +1,5 @@
 package ch.hftm;
+import ch.hftm.MarkManagementServer.UpdateMarkResult;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -32,6 +33,20 @@ public class MarkManagementClient implements AutoCloseable {
 			System.out.println("Fehler beim Abrufen des Benutzers: " + e.getMessage());
 			return null;
 		}
+	}
+
+	public synchronized UpdateMarkResult updateMark(
+			int markId, String exam, double mark, double weight
+	) throws IOException, ClassNotFoundException {
+		out.writeObject(RequestType.UPDATE_MARK);
+		out.writeInt(markId);
+		out.writeObject(exam);
+		out.writeDouble(mark);
+		out.writeDouble(weight);
+		out.flush();
+		out.reset();
+
+		return (UpdateMarkResult) in.readObject();
 	}
 
 	@Override

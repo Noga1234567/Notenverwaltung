@@ -2,16 +2,58 @@ package ch.hftm;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.sql.SQLException;
 
 import ch.hftm.data.User;
 
 public class MarkManagementServer {
 
     public enum RequestType {
-        GET_USER;
+        GET_USER,
+        UPDATE_MARK
     }
+
+    public record UpdateMarkResult(User user, String error) implements Serializable {
+    }
+    private UpdateMarkResult updateMark(
+            User activeUser, int markId, String exam, double mark, double weight
+    ) {
+        if (activeUser == null) {
+            return new UpdateMarkResult(null, "Bitte zuerst anmelden.");
+        }
+
+        if (!Double.isFinite(mark) || mark < 1 || mark > 6) {
+            return new UpdateMarkResult(null, "Die Note muss zwischen 1 und 6 liegen.");
+        }
+
+        if (!Double.isFinite(weight) || weight <= 0) {
+            return new UpdateMarkResult(null, "Die Gewichtung muss grösser als 0 sein.");
+        }
+
+        try {
+            int userId = activeUser.getId();
+
+            if (!DBAccess.saveMark(userId, markId, exam, mark, weight)) {
+                return new UpdateMarkResult(null, "Die Note wurde nicht gefunden.");
+            }
+
+            User updatedUser = DBAccess.reload(userId);
+            if (updatedUser == null) {
+                return new UpdateMarkResult(
+                        null, "Die Note wurde gespeichert. Bitte melde dich erneut an."
+                );
+            }
+
+            return new UpdateMarkResult(updatedUser, null);
+        } catch (SQLException e) {
+            System.err.println("Fehler beim Speichern der Note: " + e.getMessage());
+            return new UpdateMarkResult(null, "Die Note konnte nicht gespeichert werden.");
+        }
+    }
+
     
     public static void main(String[] args) {
         new MarkManagementServer();
@@ -38,17 +80,27 @@ public class MarkManagementServer {
             out.flush();
             ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
 
+            User activeUser = null;
+
             while (true) {
                 RequestType request = (RequestType) in.readObject();
 
                 switch (request) {
-                    case GET_USER:
+                    case GET_USER -> {
                         String username = (String) in.readObject();
-                        out.writeObject(getUser(username));
-                        break;
-                    default:
-                        System.out.println("Unbekannter Request: " + request);
+                        activeUser = getUser(username);
+                        out.writeObject(activeUser);
+                    }
+                    case UPDATE_MARK -> {
+                        int markId = in.readInt();
+                        String exam = (String) in.readObject();
+                        double mark = in.readDouble();
+                        double weight = in.readDouble();
+
+                        out.writeObject(updateMark(activeUser, markId, exam, mark, weight));
+                    }
                 }
+
                 out.flush();
                 out.reset();
             }
