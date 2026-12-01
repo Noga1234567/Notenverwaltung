@@ -33,7 +33,7 @@ public class App extends Application {
         } catch (IOException e) {
             System.out.println("Fehler beim Verbinden mit dem Server: " + e.getMessage());
         }
-        scene = new Scene(loadFXML("login"), 640, 480);
+        scene = new Scene(loadFXML("login"), 640, 768);
         stage.setScene(scene);
         stage.show();
     }

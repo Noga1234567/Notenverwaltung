@@ -4,9 +4,9 @@ import java.io.IOException;
 
 import ch.hftm.data.User;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.control.TextField;
+import javafx.scene.text.Font;
 
 public class LoginController {
 
@@ -15,6 +15,10 @@ public class LoginController {
 
     @FXML
     public void initialize() {
+        loadFont("/fonts/DynaPuff-Bold.ttf");
+        loadFont("/fonts/OpenSans-SemiBold.ttf");
+        loadFont("/fonts/FontAwesome6Free-Solid.ttf");
+
         usernameInput.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.ENTER) {
                 try {
@@ -24,6 +28,13 @@ public class LoginController {
                 }
             }
         });
+    }
+
+    private static void loadFont(String resource) {
+        var fontUrl = LoginController.class.getResource(resource);
+        if (fontUrl == null || Font.loadFont(fontUrl.toExternalForm(), 16) == null) {
+            throw new IllegalStateException("Unable to load font resource: " + resource);
+        }
     }
 
     @FXML
