@@ -45,9 +45,7 @@
     -fx-translate-y: 3px;
 }
 
-.login-icon {
-    -fx-font-family: "Font Awesome 6 Free";
+.login-root .font-awesome-icon {
     -fx-font-size: 20px;
-    -fx-font-weight: 900;
     -fx-text-fill: rgba(255, 255, 255, 0.7);
 }

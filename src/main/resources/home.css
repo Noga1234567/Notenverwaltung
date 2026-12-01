@@ -1,0 +1,97 @@
+.home-root {
+    -fx-background-color: #fff7ed;
+}
+
+.home-welcome {
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0c0c09;
+}
+
+.home-brand {
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #e17100;
+}
+
+.home-section-title,
+.home-summary-title {
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #4b493c;
+}
+
+.home-change-button,
+.home-logout-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-cursor: hand;
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-padding: 0;
+    -fx-text-fill: #4b493c;
+}
+
+.home-root .font-awesome-icon {
+    -fx-font-size: 18px;
+    -fx-text-fill: #4b493c;
+}
+
+.home-action-card {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 24px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-content-display: center;
+    -fx-effect: dropshadow(gaussian, #e5ddd3, 0, 0, 0, 4);
+    -fx-padding: 20px;
+}
+
+.home-action-label {
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #4b493c;
+}
+
+.home-action-icon {
+    -fx-min-height: 48px;
+    -fx-min-width: 48px;
+    -fx-pref-height: 48px;
+    -fx-pref-width: 48px;
+}
+
+.home-summary-card {
+    -fx-background-color: white;
+    -fx-background-radius: 24px;
+    -fx-effect: dropshadow(gaussian, #e5ddd3, 0, 0, 0, 4);
+}
+
+.home-summary-subtitle,
+.home-average-caption {
+    -fx-font-family: "Open Sans";
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #4b493c;
+}
+
+.home-average-badge {
+    -fx-background-color: #96efce;
+    -fx-background-radius: 16px;
+}
+
+.home-average-value {
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 36px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #006b50;
+}
+
+.home-average-caption {
+    -fx-font-size: 12px;
+}

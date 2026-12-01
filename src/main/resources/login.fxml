@@ -32,7 +32,7 @@
               layoutX="170.0" layoutY="575.0" prefHeight="56.0" prefWidth="300.0"
               styleClass="login-button" text="Los geht’s" onAction="#login">
          <graphic>
-            <Label accessibleText="Sign in" styleClass="login-icon" text="&#xf090;" />
+            <Label accessibleText="Sign in" styleClass="font-awesome-icon" text="&#xf090;" />
          </graphic>
       </Button>
    </children>

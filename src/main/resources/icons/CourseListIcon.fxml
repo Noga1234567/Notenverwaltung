@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane styleClass="home-action-icon"
+           xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Group scaleX="0.48" scaleY="0.48">
+         <children>
+            <SVGPath content="M17 32C21.4183 32 25 28.4183 25 24C25 19.5817 21.4183 16 17 16C12.5817 16 9 19.5817 9 24C9 28.4183 12.5817 32 17 32Z"
+                     fill="#0891B2" />
+            <SVGPath content="M80 15H43C38.0294 15 34 19.0294 34 24C34 28.9706 38.0294 33 43 33H80C84.9706 33 89 28.9706 89 24C89 19.0294 84.9706 15 80 15Z"
+                     fill="#0891B2" />
+            <SVGPath content="M17 58C21.4183 58 25 54.4183 25 50C25 45.5817 21.4183 42 17 42C12.5817 42 9 45.5817 9 50C9 54.4183 12.5817 58 17 58Z"
+                     fill="#0891B2" />
+            <SVGPath content="M80 41H43C38.0294 41 34 45.0294 34 50C34 54.9706 38.0294 59 43 59H80C84.9706 59 89 54.9706 89 50C89 45.0294 84.9706 41 80 41Z"
+                     fill="#0891B2" />
+            <SVGPath content="M17 84C21.4183 84 25 80.4183 25 76C25 71.5817 21.4183 68 17 68C12.5817 68 9 71.5817 9 76C9 80.4183 12.5817 84 17 84Z"
+                     fill="#0891B2" />
+            <SVGPath content="M80 67H43C38.0294 67 34 71.0294 34 76C34 80.9706 38.0294 85 43 85H80C84.9706 85 89 80.9706 89 76C89 71.0294 84.9706 67 80 67Z"
+                     fill="#0891B2" />
+         </children>
+      </Group>
+   </children>
+</StackPane>

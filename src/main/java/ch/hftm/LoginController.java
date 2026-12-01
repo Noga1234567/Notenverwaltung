@@ -49,7 +49,7 @@ public class LoginController {
                 System.out.println("User found: " + user.getUsername() + " with ID: " + user.getId());
 
                 App.setUser(user);
-                App.setSceneRoot("overview");
+                App.setSceneRoot("home");
 
             } else {
                 System.out.println("User not found.");

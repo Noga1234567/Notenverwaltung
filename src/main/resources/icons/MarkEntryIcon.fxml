@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Group?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane styleClass="home-action-icon"
+           xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Group scaleX="0.48" scaleY="0.48">
+         <children>
+            <SVGPath content="M32 12H67C81 12 87 18 87 32V63C87 77 81 83 67 83H32C18 83 12 77 12 63V32C12 18 18 12 32 12Z"
+                     fill="#65A30D" />
+            <SVGPath content="M23 30C23 24 27 22 33 22"
+                     fill="transparent" opacity="0.7" stroke="white"
+                     strokeLineCap="ROUND" strokeWidth="4" />
+            <SVGPath content="M47 27H53C56 27 57 29 57 32V40H65C68 40 70 41 70 44V50C70 53 68 54 65 54H57V63C57 66 56 67 53 67H47C44 67 43 66 43 63V54H34C31 54 30 53 30 50V44C30 41 31 40 34 40H43V32C43 29 44 27 47 27Z"
+                     fill="white" />
+         </children>
+      </Group>
+   </children>
+</StackPane>
