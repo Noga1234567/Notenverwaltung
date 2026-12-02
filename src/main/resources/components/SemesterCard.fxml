@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox fx:id="card" alignment="CENTER_LEFT" minHeight="144.0" prefHeight="144.0"
+      spacing="16.0" styleClass="semester-card"
+      xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ch.hftm.SemesterCardController">
+   <children>
+      <VBox fx:id="details" alignment="CENTER_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
+         <children>
+            <Label fx:id="name" styleClass="semester-card-name" />
+            <Label fx:id="courseCount" styleClass="semester-card-course-count" />
+         </children>
+      </VBox>
+      <VBox fx:id="currentBadge" alignment="CENTER" managed="false" spacing="6.0"
+            styleClass="semester-card-current" visible="false">
+         <children>
+            <Label styleClass="font-awesome-icon" text="&#xf00c;" />
+            <Label alignment="CENTER" styleClass="semester-current-caption"
+                   text="aktuelles&#10;Semester" />
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" spacing="0.0" styleClass="semester-card-average">
+         <children>
+            <Label styleClass="semester-average-value" text="?.?" />
+            <Label styleClass="semester-average-caption" text="Notenschnitt" />
+         </children>
+      </VBox>
+   </children>
+</HBox>

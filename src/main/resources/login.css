@@ -24,27 +24,6 @@
     -fx-text-fill: #7c7c67;
 }
 
-.login-button {
-    -fx-background-color: #e17100;
-    -fx-background-radius: 16px;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, #bb4d00, 0, 0, 0, 4);
-    -fx-font-family: "DynaPuff";
-    -fx-font-size: 20px;
-    -fx-font-weight: 700;
-    -fx-padding: 0 32px;
-    -fx-text-fill: white;
-}
-
-.login-button:hover {
-    -fx-background-color: #d96b00;
-}
-
-.login-button:pressed {
-    -fx-effect: none;
-    -fx-translate-y: 3px;
-}
-
 .login-root .font-awesome-icon {
     -fx-font-size: 20px;
     -fx-text-fill: rgba(255, 255, 255, 0.7);

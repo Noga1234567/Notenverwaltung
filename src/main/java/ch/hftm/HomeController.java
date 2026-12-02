@@ -5,18 +5,22 @@ import java.io.IOException;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 
 public class HomeController {
+
+    @FXML
+    private AnchorPane homeRoot;
 
     @FXML
     private Label username;
 
     @FXML
-    private Label semesterName;
-
-    @FXML
-    private Label semesterCourseCount;
+    private SemesterCardController currentSemesterCardController;
 
     @FXML
     public void initialize() {
@@ -24,16 +28,26 @@ public class HomeController {
         username.setText(user.getUsername());
 
         Semester currentSemester = user.getCurrentSemester();
+        currentSemesterCardController.setSemester(currentSemester, false);
+    }
 
-        if (currentSemester == null) {
-            semesterName.setText("Kein aktuelles Semester");
-            semesterCourseCount.setText("0 Fächer");
-            return;
-        }
+    @FXML
+    private void showSemesters() throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                HomeController.class.getResource("/semester-dialog.fxml")
+        );
+        DialogPane dialogPane = loader.load();
+        SemesterDialogController dialogController = loader.getController();
+        dialogController.setUser(App.getUser());
 
-        int courseCount = currentSemester.getCourses().size();
-        semesterName.setText(currentSemester.getName());
-        semesterCourseCount.setText(courseCount == 1 ? "1 Fach" : courseCount + " Fächer");
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.initOwner(homeRoot.getScene().getWindow());
+        dialog.setTitle("Deine Schuljahre");
+        dialog.setDialogPane(dialogPane);
+        dialog.setResizable(false);
+        dialog.setWidth(600);
+        dialog.setHeight(650);
+        dialog.show();
     }
 
     @FXML
