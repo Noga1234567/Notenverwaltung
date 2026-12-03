@@ -48,7 +48,8 @@
          <children>
             <Label styleClass="home-section-title" text="Deine Fächer" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button id="addSubjectButton" contentDisplay="LEFT" graphicTextGap="16.0"
+            <Button id="addCourseButton" contentDisplay="LEFT" graphicTextGap="16.0"
+                    onAction="#showCourseForm"
                     prefHeight="56.0" styleClass="primary-button" text="Fach">
                <graphic>
                   <Label styleClass="font-awesome-icon" text="&#xf067;" />
@@ -61,7 +62,7 @@
                   AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="40.0"
                   AnchorPane.topAnchor="192.0">
          <content>
-            <VBox fx:id="subjectCards" spacing="16.0" styleClass="semester-cards" />
+            <VBox fx:id="courseCards" spacing="16.0" styleClass="semester-cards" />
          </content>
       </ScrollPane>
    </children>

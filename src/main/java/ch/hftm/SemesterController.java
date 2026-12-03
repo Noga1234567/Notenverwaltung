@@ -18,7 +18,7 @@ public class SemesterController {
     private Label semesterName;
 
     @FXML
-    private VBox subjectCards;
+    private VBox courseCards;
 
     public void setSemesterId(int semesterId) throws IOException {
         User user = Objects.requireNonNull(App.getUser(), "No active user");
@@ -30,28 +30,33 @@ public class SemesterController {
                 ));
 
         semesterName.setText(semester.getName());
-        subjectCards.getChildren().clear();
+        courseCards.getChildren().clear();
 
         if (semester.getCourses().isEmpty()) {
             Label emptyState = new Label("Keine Fächer vorhanden.");
             emptyState.getStyleClass().add("semester-empty");
-            subjectCards.getChildren().add(emptyState);
+            courseCards.getChildren().add(emptyState);
             return;
         }
 
         for (Course course : semester.getCourses()) {
             FXMLLoader loader = new FXMLLoader(
-                    SubjectCardController.class.getResource("/components/SubjectCard.fxml")
+                    CourseCardController.class.getResource("/components/CourseCard.fxml")
             );
             HBox card = loader.load();
-            SubjectCardController cardController = loader.getController();
+            CourseCardController cardController = loader.getController();
             cardController.setCourse(course);
-            subjectCards.getChildren().add(card);
+            courseCards.getChildren().add(card);
         }
     }
 
     @FXML
     private void goBack() throws IOException {
         App.setSceneRoot("home");
+    }
+
+    @FXML
+    private void showCourseForm() throws IOException {
+        CourseFormDialog.show(semesterName.getScene().getWindow());
     }
 }

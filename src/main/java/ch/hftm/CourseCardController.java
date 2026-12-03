@@ -7,7 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
-public class SubjectCardController {
+public class CourseCardController {
 
     @FXML
     private Label name;
@@ -29,7 +29,7 @@ public class SubjectCardController {
         Double grade = course.getAverage();
         if (grade == null) {
             average.setText("-");
-            averageBadge.getStyleClass().add("subject-card-average-empty");
+            averageBadge.getStyleClass().add("course-card-average-empty");
         } else {
             average.setText(String.format(Locale.ROOT, "%.1f", grade));
             averageBadge.getStyleClass().add(getAverageStyleClass(grade));
@@ -38,11 +38,11 @@ public class SubjectCardController {
 
     private String getAverageStyleClass(double grade) {
         if (grade >= 5.0) {
-            return "subject-card-average-high";
+            return "course-card-average-high";
         }
         if (grade >= 4.0) {
-            return "subject-card-average-good";
+            return "course-card-average-good";
         }
-        return "subject-card-average-low";
+        return "course-card-average-low";
     }
 }

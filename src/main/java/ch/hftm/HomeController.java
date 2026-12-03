@@ -76,6 +76,11 @@ public class HomeController {
     }
 
     @FXML
+    private void showCourseForm() throws IOException {
+        CourseFormDialog.show(homeRoot.getScene().getWindow());
+    }
+
+    @FXML
     private void logout() throws IOException {
         App.setUser(null);
         App.setSceneRoot("login");

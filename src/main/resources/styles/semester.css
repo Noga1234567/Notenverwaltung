@@ -1,67 +1,67 @@
-.subject-card {
+.course-card {
     -fx-min-height: 134px;
     -fx-pref-height: 134px;
     -fx-padding: 16px 16px 16px 32px;
 }
 
-.subject-card-mark-count {
+.course-card-mark-count {
     -fx-font-size: 16px;
 }
 
-.subject-card-icon {
+.course-card-icon {
     -fx-font-size: 32px;
     -fx-text-fill: #474739;
 }
 
-.subject-card-average {
+.course-card-average {
     -fx-min-height: 102px;
     -fx-min-width: 102px;
     -fx-pref-height: 102px;
     -fx-pref-width: 102px;
 }
 
-.subject-average-value {
+.course-average-value {
     -fx-font-family: "DynaPuff";
     -fx-font-size: 40px;
     -fx-font-weight: 800;
 }
 
-.subject-average-caption {
+.course-average-caption {
     -fx-font-family: "Open Sans";
     -fx-font-size: 12px;
     -fx-font-weight: 600;
     -fx-text-fill: #4b493c;
 }
 
-.subject-card-average-high {
+.course-card-average-high {
     -fx-background-color: #a4f4cf;
 }
 
-.subject-card-average-high .subject-average-value {
+.course-card-average-high .course-average-value {
     -fx-text-fill: #006045;
 }
 
-.subject-card-average-good {
+.course-card-average-good {
     -fx-background-color: #d8f999;
 }
 
-.subject-card-average-good .subject-average-value {
+.course-card-average-good .course-average-value {
     -fx-text-fill: #3c6300;
 }
 
-.subject-card-average-low {
+.course-card-average-low {
     -fx-background-color: #fff085;
 }
 
-.subject-card-average-low .subject-average-value {
+.course-card-average-low .course-average-value {
     -fx-text-fill: #894b00;
 }
 
-.subject-card-average-empty {
+.course-card-average-empty {
     -fx-background-color: #f4f3ef;
 }
 
-.subject-card-average-empty .subject-average-value {
+.course-card-average-empty .course-average-value {
     -fx-text-fill: #7c7c67;
 }
 
@@ -88,7 +88,7 @@
     -fx-text-fill: #474739;
 }
 
-#addSubjectButton .font-awesome-icon {
+#addCourseButton .font-awesome-icon {
     -fx-font-size: 20px;
     -fx-text-fill: rgba(255, 255, 255, 0.7);
 }

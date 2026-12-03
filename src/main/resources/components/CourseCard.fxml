@@ -5,22 +5,22 @@
 <?import javafx.scene.layout.VBox?>
 
 <HBox alignment="CENTER_LEFT" minHeight="134.0" prefHeight="134.0" spacing="24.0"
-      styleClass="subject-card"
+      styleClass="course-card"
       xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ch.hftm.SubjectCardController">
+      fx:controller="ch.hftm.CourseCardController">
    <children>
-      <Label styleClass="font-awesome-icon subject-card-icon" text="&#xf5fd;" />
+      <Label styleClass="font-awesome-icon course-card-icon" text="&#xf5fd;" />
       <VBox alignment="CENTER_LEFT" spacing="0.0" HBox.hgrow="ALWAYS">
          <children>
-            <Label fx:id="name" styleClass="subject-card-name" />
-            <Label fx:id="markCount" styleClass="subject-card-mark-count" />
+            <Label fx:id="name" styleClass="course-card-name" />
+            <Label fx:id="markCount" styleClass="course-card-mark-count" />
          </children>
       </VBox>
       <VBox fx:id="averageBadge" alignment="CENTER" spacing="0.0"
-            styleClass="subject-card-average">
+            styleClass="course-card-average">
          <children>
-            <Label fx:id="average" styleClass="subject-average-value" />
-            <Label styleClass="subject-average-caption" text="Notenschnitt" />
+            <Label fx:id="average" styleClass="course-average-value" />
+            <Label styleClass="course-average-caption" text="Notenschnitt" />
          </children>
       </VBox>
    </children>

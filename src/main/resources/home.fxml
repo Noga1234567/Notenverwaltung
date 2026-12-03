@@ -47,7 +47,8 @@
             </VBox>
          </graphic>
       </Button>
-      <Button layoutX="232.0" layoutY="231.0" prefHeight="176.0" prefWidth="176.0"
+      <Button layoutX="232.0" layoutY="231.0" onAction="#showCourseForm"
+              prefHeight="176.0" prefWidth="176.0"
               styleClass="home-action-card">
          <graphic>
             <VBox alignment="CENTER" spacing="18.0">
