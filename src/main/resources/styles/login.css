@@ -31,8 +31,3 @@
 .semester-form-select > .arrow-button > .arrow {
     -fx-background-color: #474739;
 }
-
-.login-root .font-awesome-icon {
-    -fx-font-size: 20px;
-    -fx-text-fill: rgba(255, 255, 255, 0.7);
-}

@@ -1,0 +1,32 @@
+.mark-card {
+    -fx-min-height: 112px;
+    -fx-pref-height: 112px;
+    -fx-padding: 16px 16px 16px 32px;
+}
+
+.mark-card-name {
+    -fx-font-family: "DynaPuff";
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0c0c09;
+}
+
+.mark-card-details {
+    -fx-font-family: "Open Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #474739;
+}
+
+.mark-card-grade {
+    -fx-alignment: center;
+    -fx-background-radius: 16px;
+    -fx-min-height: 80px;
+    -fx-min-width: 80px;
+    -fx-pref-height: 80px;
+    -fx-pref-width: 80px;
+}
+
+.mark-card-grade .course-average-value {
+    -fx-font-size: 32px;
+}

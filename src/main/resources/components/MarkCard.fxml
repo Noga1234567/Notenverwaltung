@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER_LEFT" minHeight="112.0" prefHeight="112.0" spacing="24.0"
+      styleClass="mark-card"
+      xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ch.hftm.MarkCardController">
+   <children>
+      <VBox alignment="CENTER_LEFT" spacing="0.0" HBox.hgrow="ALWAYS">
+         <children>
+            <Label fx:id="exam" styleClass="mark-card-name" />
+            <Label fx:id="details" styleClass="mark-card-details" />
+         </children>
+      </VBox>
+      <VBox fx:id="gradeBadge" alignment="CENTER" styleClass="mark-card-grade">
+         <children>
+            <Label fx:id="grade" styleClass="course-average-value" />
+         </children>
+      </VBox>
+   </children>
+</HBox>

@@ -12,21 +12,21 @@
       <VBox fx:id="details" alignment="CENTER_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
          <children>
             <Label fx:id="name" styleClass="semester-card-name" />
-            <Label fx:id="courseCount" styleClass="semester-card-course-count" />
+            <Label fx:id="courseCount" styleClass="card-caption" />
          </children>
       </VBox>
       <VBox fx:id="currentBadge" alignment="CENTER" managed="false" spacing="6.0"
             styleClass="semester-card-current" visible="false">
          <children>
             <Label styleClass="font-awesome-icon" text="&#xf00c;" />
-            <Label alignment="CENTER" styleClass="semester-current-caption"
+            <Label alignment="CENTER" styleClass="card-small-caption"
                    text="aktuelles&#10;Semester" />
          </children>
       </VBox>
       <VBox alignment="CENTER" spacing="0.0" styleClass="semester-card-average">
          <children>
             <Label fx:id="semesterAverage" styleClass="semester-average-value" text="?.?" />
-            <Label styleClass="semester-average-caption" text="Notenschnitt" />
+            <Label styleClass="card-small-caption" text="Notenschnitt" />
          </children>
       </VBox>
    </children>

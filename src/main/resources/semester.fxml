@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="1024.0" prefWidth="640.0" styleClass="semester-page-root"
+<AnchorPane prefHeight="768.0" prefWidth="640.0" styleClass="semester-page-root"
             xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.hftm.SemesterController">
    <stylesheets>
@@ -28,7 +28,7 @@
       </ImageView>
       <HBox alignment="CENTER_LEFT" layoutX="40.0" layoutY="40.0" spacing="12.0">
          <children>
-            <Button onAction="#goBack" styleClass="semester-page-icon-button">
+            <Button onAction="#goBack" styleClass="icon-button">
                <graphic>
                   <Label accessibleText="Zurück" styleClass="font-awesome-icon"
                          text="&#xf060;" />
@@ -36,7 +36,7 @@
             </Button>
             <Label fx:id="semesterName" styleClass="semester-page-title" />
             <Button onAction="#editSemester" accessibleText="Schuljahr bearbeiten"
-                    styleClass="semester-page-icon-button">
+                    styleClass="icon-button">
                <graphic>
                   <Label styleClass="font-awesome-icon" text="&#xf044;" />
                </graphic>

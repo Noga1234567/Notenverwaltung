@@ -59,6 +59,14 @@ public class App extends Application {
         scene.setRoot(root);
     }
 
+    static void setCourseScene(int courseId) throws IOException {
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("/course.fxml"));
+        Parent root = loader.load();
+        CourseController controller = loader.getController();
+        controller.setCourseId(courseId);
+        scene.setRoot(root);
+    }
+
     private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("/" + fxml + ".fxml"));
         return fxmlLoader.load();

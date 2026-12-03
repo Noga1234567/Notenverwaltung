@@ -4,6 +4,8 @@
     -fx-background-color: #ffffff;
 }
 
+/* Buttons */
+
 .primary-button {
     -fx-background-color: #e17100;
     -fx-background-radius: 16px;
@@ -29,6 +31,37 @@
     -fx-font-family: "Font Awesome 6 Free Solid";
     -fx-font-weight: 900;
 }
+
+.primary-button .font-awesome-icon {
+    -fx-font-size: 20px;
+    -fx-text-fill: rgba(255, 255, 255, 0.7);
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.icon-button .font-awesome-icon {
+    -fx-font-size: 32px;
+    -fx-text-fill: #474739;
+}
+
+/* Cards */
+
+.semester-card,
+.course-card,
+.mark-card {
+    -fx-alignment: center-left;
+    -fx-background-color: white;
+    -fx-background-radius: 24px;
+    -fx-effect: dropshadow(gaussian, #e5ddd3, 0, 0, 0, 4);
+    -fx-padding: 16px;
+}
+
+/* Form inputs */
 
 .text-input,
 .semester-form-select {
