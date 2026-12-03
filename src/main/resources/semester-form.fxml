@@ -13,9 +13,9 @@
             xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.hftm.SemesterFormController">
    <stylesheets>
-      <URL value="@main.css" />
-      <URL value="@home.css" />
-      <URL value="@login.css" />
+      <URL value="@styles/main.css" />
+      <URL value="@styles/home.css" />
+      <URL value="@styles/login.css" />
    </stylesheets>
    <content>
       <VBox spacing="32.0" styleClass="semester-form-content">

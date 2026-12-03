@@ -12,8 +12,8 @@
             xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.hftm.HomeController">
    <stylesheets>
-      <URL value="@main.css" />
-      <URL value="@home.css" />
+      <URL value="@styles/main.css" />
+      <URL value="@styles/home.css" />
    </stylesheets>
    <children>
       <Label layoutX="40.0" layoutY="39.0" prefHeight="32.0"
@@ -23,7 +23,7 @@
       <ImageView accessibleText="Green frog" fitHeight="150.0" fitWidth="220.0"
                  layoutX="380.0" layoutY="0.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@home-frog.png" />
+            <Image url="@images/home-frog.png" />
          </image>
       </ImageView>
 
@@ -87,7 +87,7 @@
       <ImageView accessibleText="Blue dragonfly" fitHeight="83.0" fitWidth="140.0"
                  layoutX="250.0" layoutY="685.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@home-dragonfly.png" />
+            <Image url="@images/home-dragonfly.png" />
          </image>
       </ImageView>
    </children>

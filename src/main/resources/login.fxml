@@ -12,15 +12,15 @@
             xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.hftm.LoginController">
    <stylesheets>
-      <URL value="@main.css" />
-      <URL value="@login.css" />
+      <URL value="@styles/main.css" />
+      <URL value="@styles/login.css" />
    </stylesheets>
    <children>
       <ImageView accessibleText="Frog sitting in a pond"
                  fitHeight="306.0" fitWidth="443.0" layoutX="99.0" layoutY="95.0"
                  pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@login-frog.png" />
+            <Image url="@images/login-frog.png" />
          </image>
       </ImageView>
       <Label alignment="CENTER" layoutY="423.0" prefHeight="48.0" styleClass="login-title"

@@ -67,7 +67,12 @@ public class HomeController {
 
     @FXML
     private void showCourses() throws IOException {
-        App.setSceneRoot("overview");
+        Semester currentSemester = App.getUser().getCurrentSemester();
+        if (currentSemester == null) {
+            showSemesters();
+            return;
+        }
+        App.setSemesterScene(currentSemester.getId());
     }
 
     @FXML

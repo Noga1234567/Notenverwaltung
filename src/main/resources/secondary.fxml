@@ -8,7 +8,7 @@
 
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.hftm.SecondaryController">
    <stylesheets>
-        <URL value="@main.css" />
+        <URL value="@styles/main.css" />
     </stylesheets>
     <children>
         <Label text="Secondary View" />

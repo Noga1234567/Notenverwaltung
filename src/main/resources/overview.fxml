@@ -11,7 +11,7 @@
 
 <VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.hftm.OverviewController">
    <stylesheets>
-      <URL value="@main.css" />
+      <URL value="@styles/main.css" />
    </stylesheets>
    <children>
       <HBox maxWidth="Infinity">

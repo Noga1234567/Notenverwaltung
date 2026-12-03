@@ -107,17 +107,23 @@
     -fx-padding: 0 2px 6px 0;
 }
 
-.semester-card {
+.semester-card,
+.subject-card {
     -fx-alignment: center-left;
     -fx-background-color: white;
     -fx-background-radius: 24px;
     -fx-effect: dropshadow(gaussian, #e5ddd3, 0, 0, 0, 4);
-    -fx-min-height: 144px;
-    -fx-padding: 16px 16px 16px 32px;
-    -fx-pref-height: 144px;
+    -fx-padding: 16px;
 }
 
-.semester-card-name {
+.semester-card {
+    -fx-min-height: 144px;
+    -fx-pref-height: 144px;
+    -fx-padding: 16px 16px 16px 32px;
+}
+
+.semester-card-name,
+.subject-card-name {
     -fx-font-family: "DynaPuff";
     -fx-font-size: 24px;
     -fx-font-weight: 800;
@@ -125,6 +131,7 @@
 }
 
 .semester-card-course-count,
+.subject-card-mark-count,
 .semester-average-caption,
 .semester-current-caption {
     -fx-font-family: "Open Sans";
@@ -134,13 +141,19 @@
 }
 
 .semester-card-current,
-.semester-card-average {
+.semester-card-average,
+.subject-card-average {
     -fx-alignment: center;
-    -fx-background-radius: 18px;
+    -fx-background-radius: 16px;
     -fx-min-height: 108px;
     -fx-min-width: 108px;
     -fx-pref-height: 108px;
     -fx-pref-width: 108px;
+}
+
+.semester-card-current,
+.semester-card-average {
+    -fx-background-radius: 18px;
 }
 
 .semester-card-current {
