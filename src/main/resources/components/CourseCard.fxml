@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -9,7 +10,12 @@
       xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="ch.hftm.CourseCardController">
    <children>
-      <Label styleClass="font-awesome-icon course-card-icon" text="&#xf5fd;" />
+      <Label text="&#xe4e6;">
+         <styleClass>
+            <String fx:value="font-awesome-icon" />
+            <String fx:value="course-card-icon" />
+         </styleClass>
+      </Label>
       <VBox alignment="CENTER_LEFT" spacing="0.0" HBox.hgrow="ALWAYS">
          <children>
             <Label fx:id="name" styleClass="course-card-name" />

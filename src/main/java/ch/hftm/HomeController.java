@@ -66,7 +66,7 @@ public class HomeController {
         });
         dialog.show();
     }
-
+    
     @FXML
     private void showCourses() throws IOException {
         Semester currentSemester = App.getUser().getCurrentSemester();
@@ -76,12 +76,12 @@ public class HomeController {
         }
         App.setSemesterScene(currentSemester.getId());
     }
-
+    
     @FXML
     private void showCourseForm() throws IOException {
         CourseFormDialog.show(homeRoot.getScene().getWindow());
     }
-
+    
     @FXML
     private void logout() throws IOException {
         App.setUser(null);

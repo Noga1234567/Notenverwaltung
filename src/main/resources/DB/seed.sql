@@ -4,7 +4,7 @@ BEGIN;
 
 -- 1. Users (current semester is set later, since semesters need a user first)
 INSERT INTO user (username) VALUES
-  ('Jasmin'),
+  ('Jasmine'),
   ('Noa'),
   ('OliverK'),
   ('OliverM');
