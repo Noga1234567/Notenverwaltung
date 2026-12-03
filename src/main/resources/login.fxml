@@ -27,7 +27,7 @@
              text="Melde dich an" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
       <TextField fx:id="usernameInput" accessibleText="Benutzername"
                  layoutX="170.0" layoutY="495.0" prefHeight="56.0" prefWidth="300.0"
-                 promptText="Benutzername" styleClass="login-input" />
+                 promptText="Benutzername" styleClass="text-input" />
       <Button fx:id="loginBtn" contentDisplay="LEFT" graphicTextGap="16.0"
               layoutX="170.0" layoutY="575.0" prefHeight="56.0" prefWidth="300.0"
               styleClass="primary-button" text="Los geht’s" onAction="#login">

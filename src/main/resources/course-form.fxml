@@ -32,10 +32,19 @@
                         GridPane.columnIndex="0" GridPane.rowIndex="0">
                      <children>
                         <Label labelFor="$semesterSelect" styleClass="semester-form-label"
-                               text="Schuljahr" />
+                              text="Schuljahr" />
                         <ComboBox fx:id="semesterSelect" id="semesterSelect"
-                                  maxWidth="Infinity" prefHeight="56.0"
-                                  styleClass="semester-form-select" />
+                                 maxWidth="Infinity" prefHeight="56.0"
+                                 styleClass="semester-form-select" />
+                     </children>
+                  </VBox>
+                  <VBox maxWidth="Infinity" spacing="8.0"
+                        GridPane.columnIndex="1" GridPane.rowIndex="0">
+                     <children>
+                        <Label labelFor="$courseNumber" styleClass="semester-form-label"
+                              text="Nummer" />
+                        <TextField fx:id="courseNumber" prefHeight="56.0"
+                                 promptText="NA1" styleClass="text-input" />
                      </children>
                   </VBox>
                   <VBox maxWidth="Infinity" spacing="8.0"
@@ -45,7 +54,7 @@
                         <Label labelFor="$courseName" styleClass="semester-form-label"
                                text="Name" />
                         <TextField fx:id="courseName" prefHeight="56.0"
-                                   promptText="Naturlehre" styleClass="login-input" />
+                                   promptText="Naturlehre" styleClass="text-input" />
                      </children>
                   </VBox>
                </children>

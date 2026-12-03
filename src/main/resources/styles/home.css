@@ -212,11 +212,6 @@
     -fx-padding: 0;
 }
 
-.semester-form-content .login-input {
-    -fx-text-fill: #0c0c09;
-    -fx-prompt-text-fill: #7c7c67;
-}
-
 .semester-form-label {
     -fx-font-family: "Open Sans SemiBold";
     -fx-font-size: 16px;
@@ -230,7 +225,7 @@
     -fx-effect: dropshadow(gaussian, #e5ddd3, 0, 0, 0, 4);
 }
 
-.semester-form-date-picker > .text-field.login-input {
+.semester-form-date-picker > .text-field.text-input {
     -fx-background-radius: 16px 0 0 16px;
     -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 2);
 }

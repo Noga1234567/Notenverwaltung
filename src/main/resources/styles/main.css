@@ -29,3 +29,22 @@
     -fx-font-family: "Font Awesome 6 Free Solid";
     -fx-font-weight: 900;
 }
+
+.text-input,
+.semester-form-select {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 16px;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 2);
+}
+
+.text-input {
+    -fx-font-family: "Open Sans SemiBold";
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-padding: 16px;
+    -fx-text-fill: #0c0c09;
+    -fx-prompt-text-fill: #7c7c67;
+}

@@ -41,7 +41,7 @@ public class SemesterFormController {
         endDate.setValue(LocalDate.of(year + 1, Month.JULY, 31));
         startDate.setConverter(DATE_CONVERTER);
         endDate.setConverter(DATE_CONVERTER);
-        startDate.getEditor().getStyleClass().add("login-input");
-        endDate.getEditor().getStyleClass().add("login-input");
+        startDate.getEditor().getStyleClass().add("text-input");
+        endDate.getEditor().getStyleClass().add("text-input");
     }
 }

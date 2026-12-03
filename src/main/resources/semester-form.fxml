@@ -26,7 +26,7 @@
                      <children>
                         <Label styleClass="semester-form-label" text="Name" />
                         <TextField fx:id="semesterName" prefHeight="56.0"
-                                   promptText="1. Oberstufe" styleClass="login-input" />
+                                   promptText="1. Oberstufe" styleClass="text-input" />
                      </children>
                   </VBox>
                   <HBox spacing="16.0">
