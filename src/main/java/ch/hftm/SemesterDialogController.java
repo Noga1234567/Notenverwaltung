@@ -18,7 +18,7 @@ public class SemesterDialogController {
     @FXML
     private VBox semesterCards;
 
-    public void setUser(User user) throws IOException {
+    public void setUser(User user, Dialog<Void> dialog) throws IOException {
         Objects.requireNonNull(user, "user");
         Semester currentSemester = user.getCurrentSemester();
 
@@ -35,7 +35,7 @@ public class SemesterDialogController {
             );
             HBox card = loader.load();
             SemesterCardController cardController = loader.getController();
-            cardController.setSemester(semester, semester == currentSemester);
+            cardController.setSemester(semester, semester == currentSemester, dialog);
             semesterCards.getChildren().add(card);
         }
     }

@@ -30,19 +30,18 @@ public class HomeController {
         username.setText(user.getUsername());
 
         Semester currentSemester = user.getCurrentSemester();
-        currentSemesterCardController.setSemester(currentSemester, false);
+        currentSemesterCardController.setSemester(currentSemester, false, null);
     }
 
     @FXML
     private void showSemesters() throws IOException {
         FXMLLoader loader = new FXMLLoader(
-                HomeController.class.getResource("/semester-dialog.fxml")
-        );
+                HomeController.class.getResource("/semester-dialog.fxml"));
         DialogPane dialogPane = loader.load();
         SemesterDialogController dialogController = loader.getController();
-        dialogController.setUser(App.getUser());
-
         Dialog<Void> dialog = new Dialog<>();
+        dialogController.setUser(App.getUser(), dialog);
+
         dialog.initOwner(homeRoot.getScene().getWindow());
         dialog.setTitle("Deine Schuljahre");
         dialog.setDialogPane(dialogPane);
@@ -61,6 +60,9 @@ public class HomeController {
                 closeEvent.consume();
                 window.hide();
             });
+        });
+        dialog.setOnCloseRequest((event) -> {
+            currentSemesterCardController.setSemester(App.getUser().getCurrentSemester(), false, null);
         });
         dialog.show();
     }

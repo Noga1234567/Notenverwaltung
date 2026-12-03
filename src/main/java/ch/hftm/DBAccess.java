@@ -74,6 +74,16 @@ public class DBAccess {
         }
     }
 
+public static void setCurrentSemester(int userId, int semesterId) throws SQLException {
+        String sql = "UPDATE user SET current_semester_fk = ? WHERE id = ?";
+        try (Connection connection = connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, semesterId);
+            statement.setInt(2, userId);
+            statement.executeUpdate();
+        }
+    }
+
     public static User reload(Integer userId) {
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT u.id AS user_id, u.username, ");

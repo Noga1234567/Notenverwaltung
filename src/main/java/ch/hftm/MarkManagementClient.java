@@ -1,4 +1,5 @@
 package ch.hftm;
+
 import ch.hftm.MarkManagementServer.UpdateMarkResult;
 
 import java.io.IOException;
@@ -23,6 +24,7 @@ public class MarkManagementClient implements AutoCloseable {
 	}
 
 	public synchronized User getUser(String username) {
+
 		try {
 			out.writeObject(RequestType.GET_USER);
 			out.writeObject(username);
@@ -35,9 +37,23 @@ public class MarkManagementClient implements AutoCloseable {
 		}
 	}
 
+	public synchronized void setCurrentSemesterId(int userId, int semesterId) {
+
+		try {
+			out.writeObject(RequestType.SET_CURRENT_SEMESTER);
+			out.writeInt(userId);
+			out.writeInt(semesterId);
+			out.flush();
+			out.reset();
+		} catch (Exception e) {
+			System.out.println("Fehler beim speichern des aktuellen Semesters: " + e.getMessage());
+
+		}
+
+	}
+
 	public synchronized UpdateMarkResult updateMark(
-			int markId, String exam, double mark, double weight
-	) throws IOException, ClassNotFoundException {
+			int markId, String exam, double mark, double weight) throws IOException, ClassNotFoundException {
 		out.writeObject(RequestType.UPDATE_MARK);
 		out.writeInt(markId);
 		out.writeObject(exam);

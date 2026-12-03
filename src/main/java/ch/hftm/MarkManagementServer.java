@@ -13,7 +13,8 @@ public class MarkManagementServer {
 
     public enum RequestType {
         GET_USER,
-        UPDATE_MARK
+        UPDATE_MARK,
+        SET_CURRENT_SEMESTER
     }
 
     public record UpdateMarkResult(User user, String error) implements Serializable {
@@ -98,6 +99,11 @@ public class MarkManagementServer {
                         double weight = in.readDouble();
 
                         out.writeObject(updateMark(activeUser, markId, exam, mark, weight));
+                    }
+                    case SET_CURRENT_SEMESTER -> {
+                        int userId = in.readInt();
+                        int semesterId = in.readInt();
+                        DBAccess.setCurrentSemester(userId, semesterId);
                     }
                 }
 
