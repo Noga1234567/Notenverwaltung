@@ -6,6 +6,8 @@ import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
@@ -44,6 +46,12 @@ public class HomeController {
         dialog.initOwner(homeRoot.getScene().getWindow());
         dialog.setTitle("Deine Schuljahre");
         dialog.setDialogPane(dialogPane);
+
+        dialogPane.getButtonTypes().add(ButtonType.CLOSE);
+        Node closeButton = dialogPane.lookupButton(ButtonType.CLOSE);
+        closeButton.setVisible(false);
+        closeButton.setManaged(false);
+
         dialog.setResizable(false);
         dialog.setWidth(600);
         dialog.setHeight(650);

@@ -44,17 +44,24 @@ public class Course extends TreeEntry implements Serializable {
         this.marks = marks;
     }
 
-    public String getAverage() {
+    public Double getAverage() {
         double totalWeightedMarks = marks.stream().mapToDouble(m -> m.getMark() * m.getWeight()).sum();
         double totalWeight  = marks.stream().mapToDouble(m -> m.getWeight()).sum();
         if (totalWeight > 0)
-            return String.format("%.2f", totalWeightedMarks / totalWeight);
+            return totalWeightedMarks / totalWeight;
+        return null;
+    }
+
+    public String getAverageString() {
+        Double average = getAverage();
+        if (average != null)
+            return String.format("%.2f", average);
         return null;
     }
 
     @Override
     public String getDetails() {
-        String average = getAverage();
+        String average = getAverageString();
         return (number != null ? number + " - " : "") + name + (average != null ? " (" + average + ")" : "");
     }
 

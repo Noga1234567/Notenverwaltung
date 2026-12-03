@@ -31,9 +31,12 @@ public class LoginController {
     }
 
     private static void loadFont(String resource) {
-        var fontUrl = LoginController.class.getResource(resource);
-        if (fontUrl == null || Font.loadFont(fontUrl.toExternalForm(), 16) == null) {
-            throw new IllegalStateException("Unable to load font resource: " + resource);
+        try (var stream = LoginController.class.getResourceAsStream(resource)) {
+            if (stream == null || Font.loadFont(stream, 16) == null) {
+                throw new IllegalStateException("Unable to load font resource: " + resource);
+            }
+        } catch (IOException e) {
+            throw new IllegalStateException("Unable to load font resource: " + resource, e);
         }
     }
 
