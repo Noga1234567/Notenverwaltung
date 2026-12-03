@@ -7,6 +7,8 @@ import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -36,5 +38,28 @@ public class SemesterDialogController {
             cardController.setSemester(semester, semester == currentSemester);
             semesterCards.getChildren().add(card);
         }
+    }
+
+    @FXML
+    private void showSemesterForm() throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                SemesterFormController.class.getResource("/semester-form.fxml")
+        );
+        DialogPane dialogPane = loader.load();
+
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.initOwner(semesterCards.getScene().getWindow());
+        dialog.setTitle("Schuljahr hinzufügen / bearbeiten");
+        dialog.setDialogPane(dialogPane);
+        dialog.setResizable(false);
+        dialog.setWidth(600);
+        dialog.setOnShown(event -> {
+            var window = dialog.getDialogPane().getScene().getWindow();
+            window.setOnCloseRequest(closeEvent -> {
+                closeEvent.consume();
+                window.hide();
+            });
+        });
+        dialog.show();
     }
 }

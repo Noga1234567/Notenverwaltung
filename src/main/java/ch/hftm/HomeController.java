@@ -55,6 +55,13 @@ public class HomeController {
         dialog.setResizable(false);
         dialog.setWidth(600);
         dialog.setHeight(650);
+        dialog.setOnShown(event -> {
+            var window = dialog.getDialogPane().getScene().getWindow();
+            window.setOnCloseRequest(closeEvent -> {
+                closeEvent.consume();
+                window.hide();
+            });
+        });
         dialog.show();
     }
 

@@ -27,7 +27,8 @@
                   <Region HBox.hgrow="ALWAYS" />
                   <Button id="semesterCreateButton" contentDisplay="LEFT"
                           graphicTextGap="16.0" prefHeight="56.0" prefWidth="210.0"
-                          styleClass="primary-button" text="Schuljahr">
+                          onAction="#showSemesterForm" styleClass="primary-button"
+                          text="Schuljahr">
                      <graphic>
                         <Label styleClass="font-awesome-icon" text="&#xf067;" />
                      </graphic>
