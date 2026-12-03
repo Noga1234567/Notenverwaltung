@@ -10,8 +10,8 @@
 <?import javafx.scene.layout.VBox?>
 
 <DialogPane prefWidth="600.0" styleClass="semester-form-pane"
-            xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="ch.hftm.SemesterFormController">
+   xmlns="http://javafx.com/javafx/21.0.3"
+   xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.hftm.SemesterFormController">
    <stylesheets>
       <URL value="@styles/main.css" />
       <URL value="@styles/home.css" />
@@ -29,40 +29,17 @@
                                    promptText="1. Oberstufe" styleClass="text-input" />
                      </children>
                   </VBox>
-                  <HBox spacing="16.0">
-                     <children>
-                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label styleClass="semester-form-label" text="Start" />
-                              <DatePicker fx:id="startDate" editable="true" maxWidth="Infinity"
-                                          prefHeight="56.0"
-                                          styleClass="semester-form-date-picker" />
-                           </children>
-                        </VBox>
-                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label styleClass="semester-form-label" text="Ende" />
-                              <DatePicker fx:id="endDate" editable="true" maxWidth="Infinity"
-                                          prefHeight="56.0"
-                                          styleClass="semester-form-date-picker" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
+
                </children>
             </VBox>
             <HBox alignment="CENTER_LEFT" spacing="16.0">
                <children>
-                  <Button accessibleText="Semester löschen" minHeight="56.0" minWidth="56.0"
-                          prefHeight="56.0" prefWidth="56.0"
-                          styleClass="semester-delete-button">
+                  <Button accessibleText="Semester löschen" minHeight="56.0" minWidth="56.0" prefHeight="56.0" prefWidth="56.0" styleClass="semester-delete-button">
                      <graphic>
                         <Label styleClass="font-awesome-icon" text="&#xf2ed;" />
                      </graphic>
                   </Button>
-                  <Button id="semesterSaveButton" contentDisplay="LEFT" graphicTextGap="16.0"
-                          maxWidth="Infinity" prefHeight="56.0" styleClass="primary-button"
-                          text="Speichern" HBox.hgrow="ALWAYS">
+                  <Button id="semesterSaveButton" onAction="#saveSemester" contentDisplay="LEFT" graphicTextGap="16.0" maxWidth="Infinity" prefHeight="56.0" styleClass="primary-button" text="Speichern" HBox.hgrow="ALWAYS">
                      <graphic>
                         <Label styleClass="font-awesome-icon" text="&#xf00c;" />
                      </graphic>

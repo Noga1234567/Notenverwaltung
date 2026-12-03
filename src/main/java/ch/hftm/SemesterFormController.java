@@ -5,43 +5,40 @@ import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
+import ch.hftm.data.Semester;
+import ch.hftm.data.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextField;
 import javafx.util.StringConverter;
 
 public class SemesterFormController {
 
-    private static final DateTimeFormatter DATE_FORMAT =
-            DateTimeFormatter.ofPattern("dd.MM.uuuu", Locale.ROOT);
-
-    private static final StringConverter<LocalDate> DATE_CONVERTER = new StringConverter<>() {
-        @Override
-        public String toString(LocalDate date) {
-            return date == null ? "" : DATE_FORMAT.format(date);
-        }
-
-        @Override
-        public LocalDate fromString(String value) {
-            return value == null || value.isBlank()
-                    ? null
-                    : LocalDate.parse(value, DATE_FORMAT);
-        }
-    };
-
     @FXML
-    private DatePicker startDate;
-
-    @FXML
-    private DatePicker endDate;
+    private TextField semesterName;
 
     @FXML
     public void initialize() {
-        int year = LocalDate.now().getYear();
-        startDate.setValue(LocalDate.of(year, Month.AUGUST, 1));
-        endDate.setValue(LocalDate.of(year + 1, Month.JULY, 31));
-        startDate.setConverter(DATE_CONVERTER);
-        endDate.setConverter(DATE_CONVERTER);
-        startDate.getEditor().getStyleClass().add("text-input");
-        endDate.getEditor().getStyleClass().add("text-input");
+        Semester semester = App.getEditObject() instanceof Semester ? (Semester) App.getEditObject() : null;
+        if (semester != null) {
+            semesterName.setText(semester.getName());
+        }
+    }
+
+    @FXML
+    private void saveSemester() {
+        String name = semesterName.getText();
+        if (name == null || name.isBlank()) {
+            App.showError("Bitte gib einen gültigen Namen für das Schuljahr ein.");
+            return;
+        }
+
+        Semester semester = App.getEditObject() instanceof Semester ? (Semester) App.getEditObject() : null;
+        if (semester != null) {
+            semester.setName(name);
+            User user = App.getClient().saveSemester(semester, App.getUser().getId());
+            App.setUser(user);
+
+        }
     }
 }

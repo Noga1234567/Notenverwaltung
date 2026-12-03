@@ -8,6 +8,8 @@ import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -26,8 +28,7 @@ public class SemesterController {
                 .filter(candidate -> candidate.getId() == semesterId)
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Semester not found for the current user: " + semesterId
-                ));
+                        "Semester not found for the current user: " + semesterId));
 
         semesterName.setText(semester.getName());
         courseCards.getChildren().clear();
@@ -41,8 +42,7 @@ public class SemesterController {
 
         for (Course course : semester.getCourses()) {
             FXMLLoader loader = new FXMLLoader(
-                    CourseCardController.class.getResource("/components/CourseCard.fxml")
-            );
+                    CourseCardController.class.getResource("/components/CourseCard.fxml"));
             HBox card = loader.load();
             CourseCardController cardController = loader.getController();
             cardController.setCourse(course);
@@ -59,4 +59,29 @@ public class SemesterController {
     private void showCourseForm() throws IOException {
         CourseFormDialog.show(semesterName.getScene().getWindow());
     }
+
+    @FXML
+    private void editSemester() throws IOException {
+
+        App.setEditObject(App.getUser().getCurrentSemester());
+        FXMLLoader loader = new FXMLLoader(
+                SemesterFormController.class.getResource("/semester-form.fxml"));
+        DialogPane dialogPane = loader.load();
+
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.initOwner(courseCards.getScene().getWindow());
+        dialog.setTitle("Schuljahr bearbeiten");
+        dialog.setDialogPane(dialogPane);
+        dialog.setResizable(false);
+        dialog.setWidth(600);
+        dialog.setOnShown(event -> {
+            var window = dialog.getDialogPane().getScene().getWindow();
+            window.setOnCloseRequest(closeEvent -> {
+                closeEvent.consume();
+                window.hide();
+            });
+        });
+        dialog.show();
+    }
+
 }

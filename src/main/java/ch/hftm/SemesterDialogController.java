@@ -42,6 +42,7 @@ public class SemesterDialogController {
 
     @FXML
     private void showSemesterForm() throws IOException {
+        App.setEditObject(new Semester());
         FXMLLoader loader = new FXMLLoader(
                 SemesterFormController.class.getResource("/semester-form.fxml")
         );
@@ -49,7 +50,7 @@ public class SemesterDialogController {
 
         Dialog<Void> dialog = new Dialog<>();
         dialog.initOwner(semesterCards.getScene().getWindow());
-        dialog.setTitle("Schuljahr hinzufügen / bearbeiten");
+        dialog.setTitle("Schuljahr hinzufügen");
         dialog.setDialogPane(dialogPane);
         dialog.setResizable(false);
         dialog.setWidth(600);

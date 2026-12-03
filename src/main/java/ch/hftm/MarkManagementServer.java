@@ -7,6 +7,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.sql.SQLException;
 
+import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 
 public class MarkManagementServer {
@@ -14,7 +15,8 @@ public class MarkManagementServer {
     public enum RequestType {
         GET_USER,
         UPDATE_MARK,
-        SET_CURRENT_SEMESTER
+        SET_CURRENT_SEMESTER,
+        SAVE_SEMESTER
     }
 
     public record UpdateMarkResult(User user, String error) implements Serializable {
@@ -104,6 +106,11 @@ public class MarkManagementServer {
                         int userId = in.readInt();
                         int semesterId = in.readInt();
                         DBAccess.setCurrentSemester(userId, semesterId);
+                    }
+                    case SAVE_SEMESTER -> {
+                        Semester semester = (Semester) in.readObject();
+                        int userId = in.readInt();            
+                        out.writeObject(DBAccess.saveSemester(semester, userId));
                     }
                 }
 

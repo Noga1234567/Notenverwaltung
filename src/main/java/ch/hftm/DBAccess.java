@@ -18,6 +18,7 @@ public class DBAccess {
     private static Connection connect() throws SQLException {
         return DriverManager.getConnection("jdbc:sqlite:src/main/resources/DB/marks.db");
     }
+
     public static int findUserIdByUsername(String username) {
         String sql = "SELECT id FROM user WHERE username = ?";
         try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -29,11 +30,11 @@ public class DBAccess {
         } catch (SQLException e) {
             System.out.println("Failed to find user by username: " + e.getMessage());
         }
-        
+
         return insertUser(username); // Insert the user if not found
-        
-        
+
     }
+
     private static int insertUser(String username) {
         String sql = "INSERT INTO user(username) VALUES(?) RETURNING id";
         try (Connection conn = connect(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -52,18 +53,18 @@ public class DBAccess {
     public static boolean saveMark(
             int userId, int markId, String exam, double mark, double weight) throws SQLException {
         String sql = """
-            UPDATE mark
-            SET exam = ?, mark = ?, weight = ?
-            WHERE id = ?
-              AND course_fk IN (
-                  SELECT c.id
-                  FROM course c
-                  JOIN semester s ON s.id = c.semester_fk
-                  WHERE s.user_fk = ? )
-            """;
+                UPDATE mark
+                SET exam = ?, mark = ?, weight = ?
+                WHERE id = ?
+                  AND course_fk IN (
+                      SELECT c.id
+                      FROM course c
+                      JOIN semester s ON s.id = c.semester_fk
+                      WHERE s.user_fk = ? )
+                """;
 
         try (Connection connection = connect();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, exam);
             statement.setDouble(2, mark);
             statement.setDouble(3, weight);
@@ -74,13 +75,52 @@ public class DBAccess {
         }
     }
 
-public static void setCurrentSemester(int userId, int semesterId) throws SQLException {
+    public static void setCurrentSemester(int userId, int semesterId) throws SQLException {
         String sql = "UPDATE user SET current_semester_fk = ? WHERE id = ?";
         try (Connection connection = connect();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+                PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, semesterId);
             statement.setInt(2, userId);
             statement.executeUpdate();
+        }
+    }
+
+    public static User saveSemester(Semester semester, int userId) {
+        String sql;
+        boolean isNewSemester = (semester.getId() == null);
+
+        try (Connection connection = connect()) {
+            if (isNewSemester) {
+                sql = "INSERT INTO semester(name, user_fk) VALUES(?, ?) RETURNING id";
+            } else {
+                sql = "UPDATE semester SET name = ? WHERE id = ? AND user_fk = ?";
+            }
+
+            try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, semester.getName());
+                if (!isNewSemester) {
+                    statement.setInt(2, semester.getId());
+                    statement.setInt(3, userId);
+                } else {
+                    statement.setInt(2, userId);
+                }
+                if (isNewSemester) {
+                    statement.executeQuery();
+                } else {
+                    statement.executeUpdate();
+
+                }
+
+                // Reload the user to get the updated list of semesters
+                return reload(userId);
+            } catch (SQLException e) {
+                System.out.println("Failed to save semester: " + e.getMessage());
+                return null;
+            }
+        } catch (SQLException e1) {
+            System.out.println("Failed to save semester: " + e1.getMessage());
+            return null;
+
         }
     }
 

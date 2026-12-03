@@ -5,16 +5,15 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Semester extends TreeEntry implements Serializable {
-    private int id;
+    private Integer id;
     private String name;
 
     private List<Course> courses = new LinkedList<>();
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
-
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

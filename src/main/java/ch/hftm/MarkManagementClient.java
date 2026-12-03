@@ -8,6 +8,7 @@ import java.io.ObjectOutputStream;
 import java.net.Socket;
 
 import ch.hftm.MarkManagementServer.RequestType;
+import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 
 public class MarkManagementClient implements AutoCloseable {
@@ -63,6 +64,21 @@ public class MarkManagementClient implements AutoCloseable {
 		out.reset();
 
 		return (UpdateMarkResult) in.readObject();
+	}
+
+public synchronized User saveSemester(Semester semester, int userId) {
+
+		try {
+			out.writeObject(RequestType.SAVE_SEMESTER);
+			out.writeObject(semester);
+			out.writeInt(userId);
+			out.flush();
+			out.reset();
+			return (User) in.readObject();
+		} catch (Exception e) {
+			System.out.println("Fehler beim Speichern des Semesters: " + e.getMessage());
+			return null;
+		}
 	}
 
 	@Override

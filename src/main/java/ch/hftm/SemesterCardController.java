@@ -42,18 +42,15 @@ public class SemesterCardController {
         currentBadge.setVisible(showCurrentBadge);
         currentBadge.setManaged(showCurrentBadge);
         if (dialog != null) {
-            setOnClick(event -> {
+            card.setOnMouseClicked(event -> {
                 if (App.getUser().getCurrentSemesterId() != semester.getId()) {
                     App.getUser().setCurrentSemesterId(semester.getId());
                     App.getClient().setCurrentSemesterId(App.getUser().getId(), semester.getId());
                     dialog.close();
                 }
             });
+            card.setCursor(Cursor.HAND);
         }
     }
 
-    public void setOnClick(EventHandler<MouseEvent> handler) {
-        card.setOnMouseClicked(handler);
-        card.setCursor(Cursor.HAND);
-    }
 }

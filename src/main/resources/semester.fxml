@@ -35,7 +35,7 @@
                </graphic>
             </Button>
             <Label fx:id="semesterName" styleClass="semester-page-title" />
-            <Button accessibleText="Schuljahr bearbeiten"
+            <Button onAction="#editSemester" accessibleText="Schuljahr bearbeiten"
                     styleClass="semester-page-icon-button">
                <graphic>
                   <Label styleClass="font-awesome-icon" text="&#xf044;" />
