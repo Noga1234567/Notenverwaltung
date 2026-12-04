@@ -86,42 +86,38 @@ public class DBAccess {
     }
 
     public static User saveSemester(Semester semester, int userId) {
-        String sql;
         boolean isNewSemester = (semester.getId() == null);
+        String sql = isNewSemester ? "INSERT INTO semester(name, user_fk) VALUES(?, ?)"
+                : "UPDATE semester SET name = ? WHERE id = ? AND user_fk = ?";
 
-        try (Connection connection = connect()) {
-            if (isNewSemester) {
-                sql = "INSERT INTO semester(name, user_fk) VALUES(?, ?) RETURNING id";
+        try (Connection connection = connect();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, semester.getName());
+            if (!isNewSemester) {
+                statement.setInt(2, semester.getId());
+                statement.setInt(3, userId);
             } else {
-                sql = "UPDATE semester SET name = ? WHERE id = ? AND user_fk = ?";
+                statement.setInt(2, userId);
             }
-
-            try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                statement.setString(1, semester.getName());
-                if (!isNewSemester) {
-                    statement.setInt(2, semester.getId());
-                    statement.setInt(3, userId);
-                } else {
-                    statement.setInt(2, userId);
-                }
-                if (isNewSemester) {
-                    statement.executeQuery();
-                } else {
-                    statement.executeUpdate();
-
-                }
-
-                // Reload the user to get the updated list of semesters
-                return reload(userId);
-            } catch (SQLException e) {
-                System.out.println("Failed to save semester: " + e.getMessage());
-                return null;
-            }
-        } catch (SQLException e1) {
-            System.out.println("Failed to save semester: " + e1.getMessage());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Failed to save semester: " + e.getMessage());
             return null;
-
         }
+        return reload(userId);
+    }
+
+    public static User deleteSemester(int semesterId, int userId) {
+        String sql = "DELETE FROM semester WHERE id = ?";
+        try (Connection connection = connect();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setInt(1, semesterId);
+                    statement.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Failed to delete semester: " + e.getMessage());
+            return null;
+        }
+        return reload(userId);
     }
 
     public static User reload(Integer userId) {

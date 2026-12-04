@@ -16,7 +16,8 @@ public class MarkManagementServer {
         GET_USER,
         UPDATE_MARK,
         SET_CURRENT_SEMESTER,
-        SAVE_SEMESTER
+        SAVE_SEMESTER,
+        DELETE_SEMESTER,
     }
 
     public record UpdateMarkResult(User user, String error) implements Serializable {
@@ -109,8 +110,13 @@ public class MarkManagementServer {
                     }
                     case SAVE_SEMESTER -> {
                         Semester semester = (Semester) in.readObject();
-                        int userId = in.readInt();            
+                        int userId = in.readInt();
                         out.writeObject(DBAccess.saveSemester(semester, userId));
+                    }
+                    case DELETE_SEMESTER -> {
+                        int semesterId = in.readInt();
+                        int userId = in.readInt();
+                        out.writeObject(DBAccess.deleteSemester(semesterId, userId));
                     }
                 }
 

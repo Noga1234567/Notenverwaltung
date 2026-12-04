@@ -1,6 +1,7 @@
 package ch.hftm;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Objects;
 
 import ch.hftm.data.Semester;
@@ -18,8 +19,12 @@ public class SemesterDialogController {
     @FXML
     private VBox semesterCards;
 
+    private Dialog<Void> dialog;
+
     public void setUser(User user, Dialog<Void> dialog) throws IOException {
         Objects.requireNonNull(user, "user");
+        this.dialog = dialog;
+        semesterCards.getChildren().clear();
         Semester currentSemester = user.getCurrentSemester();
 
         if (user.getSemester().isEmpty()) {
@@ -49,17 +54,19 @@ public class SemesterDialogController {
         DialogPane dialogPane = loader.load();
 
         Dialog<Void> dialog = new Dialog<>();
+        SemesterFormController controller = loader.getController();
+        controller.setDialog(dialog);
         dialog.initOwner(semesterCards.getScene().getWindow());
         dialog.setTitle("Schuljahr hinzufügen");
         dialog.setDialogPane(dialogPane);
         dialog.setResizable(false);
         dialog.setWidth(600);
-        dialog.setOnShown(event -> {
-            var window = dialog.getDialogPane().getScene().getWindow();
-            window.setOnCloseRequest(closeEvent -> {
-                closeEvent.consume();
-                window.hide();
-            });
+        dialog.setOnHidden(event -> {
+            try {
+                setUser(App.getUser(), this.dialog);
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
         });
         dialog.show();
     }

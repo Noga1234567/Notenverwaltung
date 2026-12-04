@@ -22,14 +22,16 @@ public class SemesterController {
     @FXML
     private VBox courseCards;
 
+    private int semesterId;
+
     public void setSemesterId(int semesterId) throws IOException {
-        User user = Objects.requireNonNull(App.getUser(), "No active user");
-        Semester semester = user.getSemester().stream()
+        Semester semester = App.getUser().getSemester().stream()
                 .filter(candidate -> candidate.getId() == semesterId)
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Semester not found for the current user: " + semesterId));
 
+        this.semesterId = semesterId;
         semesterName.setText(semester.getName());
         courseCards.getChildren().clear();
 
@@ -62,24 +64,34 @@ public class SemesterController {
 
     @FXML
     private void editSemester() throws IOException {
-
         App.setEditObject(App.getUser().getCurrentSemester());
         FXMLLoader loader = new FXMLLoader(
                 SemesterFormController.class.getResource("/semester-form.fxml"));
         DialogPane dialogPane = loader.load();
 
         Dialog<Void> dialog = new Dialog<>();
+        SemesterFormController controller = loader.getController();
+        controller.setDialog(dialog);
         dialog.initOwner(courseCards.getScene().getWindow());
         dialog.setTitle("Schuljahr bearbeiten");
         dialog.setDialogPane(dialogPane);
         dialog.setResizable(false);
         dialog.setWidth(600);
-        dialog.setOnShown(event -> {
-            var window = dialog.getDialogPane().getScene().getWindow();
-            window.setOnCloseRequest(closeEvent -> {
-                closeEvent.consume();
-                window.hide();
-            });
+        dialog.setOnCloseRequest((event) -> {
+            Semester semester = App.getUser().getSemester().stream()
+                    .filter(s -> s.getId() == semesterId)
+                    .findFirst()
+                    .orElse(null);
+            if (semester != null) {
+                semesterName.setText(semester.getName());
+            } else {
+                try {
+                    App.setSceneRoot("home");
+                } catch (IOException e) {
+                    System.out.println("Home konnte nicht geladen werden");
+                }
+            }
+            
         });
         dialog.show();
     }

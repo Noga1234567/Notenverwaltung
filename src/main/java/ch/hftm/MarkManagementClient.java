@@ -66,8 +66,7 @@ public class MarkManagementClient implements AutoCloseable {
 		return (UpdateMarkResult) in.readObject();
 	}
 
-public synchronized User saveSemester(Semester semester, int userId) {
-
+	public synchronized User saveSemester(Semester semester, int userId) {
 		try {
 			out.writeObject(RequestType.SAVE_SEMESTER);
 			out.writeObject(semester);
@@ -77,6 +76,20 @@ public synchronized User saveSemester(Semester semester, int userId) {
 			return (User) in.readObject();
 		} catch (Exception e) {
 			System.out.println("Fehler beim Speichern des Semesters: " + e.getMessage());
+			return null;
+		}
+	}
+
+	public synchronized User deleteSemester(int semesterId, int userId) {
+		try {
+			out.writeObject(RequestType.DELETE_SEMESTER);
+			out.writeInt(semesterId);
+			out.writeInt(userId);
+			out.flush();
+			out.reset();
+			return (User) in.readObject();
+		} catch (Exception e) {
+			System.out.println("Fehler beim Löschen des Semesters: " + e.getMessage());
 			return null;
 		}
 	}
