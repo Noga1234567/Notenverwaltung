@@ -55,7 +55,7 @@ public class HomeController {
         closeButton.setManaged(false);
 
         dialog.setResizable(false);
-        dialog.setWidth(600);
+        dialog.setWidth(580);
         dialog.setHeight(650);
         dialog.setOnShown(event -> {
             var window = dialog.getDialogPane().getScene().getWindow();
@@ -86,6 +86,17 @@ public class HomeController {
         CourseFormDialog.show(homeRoot.getScene().getWindow(), (event) -> {
                 initialize();
         });
+    }
+
+    @FXML
+    private void showMarkForm() throws IOException {
+        MarkFormDialog.show(
+                homeRoot.getScene().getWindow(),
+                "Note hinzufügen",
+                App.getUser().getCurrentSemester(),
+                null,
+                null
+        );
     }
     
     @FXML

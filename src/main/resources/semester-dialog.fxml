@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<DialogPane prefHeight="650.0" prefWidth="600.0" styleClass="semester-dialog-pane"
+<DialogPane prefHeight="650.0" prefWidth="580.0" styleClass="semester-dialog-pane"
             xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.hftm.SemesterDialogController">
    <stylesheets>
@@ -18,7 +18,7 @@
       <URL value="@styles/login.css" />
    </stylesheets>
    <content>
-      <VBox prefHeight="650.0" prefWidth="600.0" spacing="20.0"
+      <VBox prefHeight="650.0" prefWidth="580.0" spacing="20.0"
             styleClass="semester-dialog-content">
          <children>
             <HBox alignment="CENTER_LEFT" prefHeight="64.0" spacing="16.0">

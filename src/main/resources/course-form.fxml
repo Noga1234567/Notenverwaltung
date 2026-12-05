@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<DialogPane prefWidth="600.0" styleClass="semester-form-pane"
+<DialogPane prefWidth="520.0" styleClass="semester-form-pane"
             xmlns="http://javafx.com/javafx/21.0.3" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ch.hftm.CourseFormController">
    <stylesheets>

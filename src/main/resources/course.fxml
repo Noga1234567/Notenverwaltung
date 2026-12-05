@@ -48,7 +48,8 @@
             <Label styleClass="home-section-title" text="Deine Noten" />
             <Region HBox.hgrow="ALWAYS" />
             <Button id="addMarkButton" contentDisplay="LEFT" graphicTextGap="16.0"
-                    prefHeight="56.0" styleClass="primary-button" text="Note">
+                    onAction="#showMarkForm" prefHeight="56.0"
+                    styleClass="primary-button" text="Note">
                <graphic>
                   <Label styleClass="font-awesome-icon" text="&#xf067;" />
                </graphic>

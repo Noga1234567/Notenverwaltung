@@ -37,7 +37,7 @@ final class CourseFormDialog {
         cancelButton.setVisible(false);
         cancelButton.setManaged(false);
         dialog.setResizable(false);
-        dialog.setWidth(600);
+        dialog.setWidth(520);
         dialog.setOnShown(event -> {
             var window = dialog.getDialogPane().getScene().getWindow();
             window.setOnCloseRequest(closeEvent -> {

@@ -7,8 +7,6 @@ import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
-import javafx.event.Event;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -38,7 +36,7 @@ public class CourseController {
                 if (course.getId() == courseId) {
                     semesterId = semester.getId();
                     courseName.setText(course.getName());
-                    populateMarkCards(course.getMarks());
+                    populateMarkCards(semester, course);
                     selCourse = course;
                     return;
                 }
@@ -48,17 +46,17 @@ public class CourseController {
         throw new IllegalArgumentException("Course not found for the current user: " + courseId);
     }
 
-    private void populateMarkCards(Iterable<Mark> marks) throws IOException {
+    private void populateMarkCards(Semester semester, Course course) throws IOException {
         markCards.getChildren().clear();
         boolean hasMarks = false;
 
-        for (Mark mark : marks) {
+        for (Mark mark : course.getMarks()) {
             hasMarks = true;
             FXMLLoader loader = new FXMLLoader(
                     MarkCardController.class.getResource("/components/MarkCard.fxml"));
             HBox card = loader.load();
             MarkCardController controller = loader.getController();
-            controller.setMark(mark);
+            controller.setMark(mark, semester, course);
             markCards.getChildren().add(card);
         }
 
@@ -72,6 +70,17 @@ public class CourseController {
     @FXML
     private void goBack() throws IOException {
         App.setSemesterScene(semesterId);
+    }
+
+        @FXML
+    private void showMarkForm() throws IOException {
+        MarkFormDialog.show(
+                courseName.getScene().getWindow(),
+                "Note hinzufügen",
+                App.getUser().getCurrentSemester(),
+                null,
+                null
+        );
     }
 
     @FXML

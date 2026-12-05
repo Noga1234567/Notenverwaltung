@@ -174,15 +174,24 @@
     -fx-text-fill: #4b493c;
 }
 
-.semester-form-pane {
+.semester-form-pane,
+.mark-form-pane {
     -fx-background-color: #fff7ed;
     -fx-background-insets: 0;
     -fx-padding: 40px;
-    -fx-pref-width: 600px;
+    -fx-pref-width: 520px;
 }
 
-.semester-form-pane > *.content {
+.semester-form-pane > *.content,
+.mark-form-pane > *.content {
     -fx-padding: 0;
+}
+
+.mark-form-pane .button-bar {
+    -fx-max-height: 0;
+    -fx-min-height: 0;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
 }
 
 .semester-form-content {

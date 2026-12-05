@@ -83,7 +83,7 @@ public class SemesterController {
         dialog.setTitle("Schuljahr bearbeiten");
         dialog.setDialogPane(dialogPane);
         dialog.setResizable(false);
-        dialog.setWidth(600);
+        dialog.setWidth(520);
         dialog.setOnCloseRequest((event) -> {
             Semester semester = App.getUser().getSemester().stream()
                     .filter(s -> s.getId() == semesterId)

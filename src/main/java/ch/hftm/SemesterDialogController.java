@@ -60,7 +60,7 @@ public class SemesterDialogController {
         dialog.setTitle("Schuljahr hinzufügen");
         dialog.setDialogPane(dialogPane);
         dialog.setResizable(false);
-        dialog.setWidth(600);
+        dialog.setWidth(520);
         dialog.setOnHidden(event -> {
             try {
                 setUser(App.getUser(), this.dialog);
