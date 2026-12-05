@@ -4,16 +4,16 @@ import java.io.Serializable;
 
 public class Mark extends TreeEntry implements Serializable {
 
-    private int id;
+    private Integer id;
     private String exam;
     private double mark;
     private double weight;
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

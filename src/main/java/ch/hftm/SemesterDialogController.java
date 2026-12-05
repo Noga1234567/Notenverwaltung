@@ -65,7 +65,7 @@ public class SemesterDialogController {
             try {
                 setUser(App.getUser(), this.dialog);
             } catch (IOException e) {
-                throw new UncheckedIOException(e);
+                System.out.println("Semseter konnte nicht neu geladen werden");
             }
         });
         dialog.show();

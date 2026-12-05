@@ -75,16 +75,14 @@ public class MarkFormController {
             }
         });
         semesterSelect.valueProperty().addListener(
-                (observable, oldValue, newValue) -> updateCourseOptions(newValue, null)
-        );
+                (observable, oldValue, newValue) -> updateCourseOptions(newValue, null));
     }
 
     public void setFormData(
             List<Semester> semesters,
             Semester selectedSemester,
             Course selectedCourse,
-            Mark mark
-    ) {
+            Mark mark) {
         semesterSelect.getItems().setAll(semesters);
         weightSelect.getItems().setAll(WEIGHT_OPTIONS);
         semesterSelect.setValue(selectedSemester);
@@ -105,43 +103,35 @@ public class MarkFormController {
     private void updateCourseOptions(Semester semester, Course preferredCourse) {
         courseSelect.setValue(null);
         courseSelect.getItems().clear();
-        if (semester == null) {
-            return;
-        }
-
-        courseSelect.getItems().setAll(semester.getCourses());
-        if (preferredCourse != null) {
-            Course matchingCourse = semester.getCourses().stream()
-                    .filter(course -> course.getId() == preferredCourse.getId())
-                    .findFirst()
-                    .orElse(null);
-            if (matchingCourse != null) {
-                courseSelect.setValue(matchingCourse);
-                return;
+        if (semester != null) {
+            courseSelect.getItems().setAll(semester.getCourses());
+            if (preferredCourse != null) {
+                Course matchingCourse = semester.getCourses().stream()
+                        .filter(course -> course.getId() == preferredCourse.getId())
+                        .findFirst()
+                        .orElse(null);
+                if (matchingCourse != null) {
+                    courseSelect.setValue(matchingCourse);
+                    return;
+                }
             }
+            courseSelect.getSelectionModel().selectFirst();
         }
-        courseSelect.getSelectionModel().selectFirst();
     }
 
     private static String formatWeight(double weight) {
-        if (weight == 0.25) {
+        if (weight == 0.25)
             return "Viertel (×0.25)";
-        }
-        if (weight == 0.33) {
+        if (weight == 0.33)
             return "Drittel (×0.33)";
-        }
-        if (weight == 0.5) {
+        if (weight == 0.5)
             return "Halb (×0.5)";
-        }
-        if (weight == 1.0) {
+        if (weight == 1.0)
             return "Normal (×1)";
-        }
-        if (weight == 1.5) {
+        if (weight == 1.5)
             return "Eineinhalb (×1.5)";
-        }
-        if (weight == 2.0) {
+        if (weight == 2.0)
             return "Doppelt (×2)";
-        }
         return "Gewicht (×"
                 + BigDecimal.valueOf(weight).stripTrailingZeros().toPlainString() + ")";
     }
