@@ -1,11 +1,11 @@
 package ch.hftm;
 
 import java.io.IOException;
-import java.util.Objects;
 
 import ch.hftm.data.Course;
 import ch.hftm.data.Semester;
-import ch.hftm.data.User;
+import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Dialog;
@@ -59,7 +59,14 @@ public class SemesterController {
 
     @FXML
     private void showCourseForm() throws IOException {
-        CourseFormDialog.show(semesterName.getScene().getWindow());
+        App.setEditObject(new Course());
+        CourseFormDialog.show(semesterName.getScene().getWindow(), (event) -> {
+                try {
+                    setSemesterId(semesterId);
+                } catch (IOException e) {
+                    System.out.println("Fehler beim Neuladen der Seite");
+                }
+        });
     }
 
     @FXML

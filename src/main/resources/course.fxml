@@ -32,7 +32,7 @@
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                <children>
                   <Label fx:id="courseName" styleClass="semester-page-title" />
-                  <Button accessibleText="Fach bearbeiten"
+                  <Button onAction="#editCourse" accessibleText="Fach bearbeiten"
                           styleClass="icon-button">
                      <graphic>
                         <Label styleClass="font-awesome-icon" text="&#xf044;" />

@@ -7,6 +7,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.sql.SQLException;
 
+import ch.hftm.data.Course;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 
@@ -18,6 +19,8 @@ public class MarkManagementServer {
         SET_CURRENT_SEMESTER,
         SAVE_SEMESTER,
         DELETE_SEMESTER,
+        SAVE_COURSE,
+        DELETE_COURSE,
     }
 
     public record UpdateMarkResult(User user, String error) implements Serializable {
@@ -117,6 +120,17 @@ public class MarkManagementServer {
                         int semesterId = in.readInt();
                         int userId = in.readInt();
                         out.writeObject(DBAccess.deleteSemester(semesterId, userId));
+                    }
+                    case SAVE_COURSE -> {
+                        Course course = (Course) in.readObject();
+                        int semesterId = in.readInt();
+                        int userId = in.readInt();
+                        out.writeObject(DBAccess.saveCourse(course, semesterId, userId));
+                    }
+                    case DELETE_COURSE -> {
+                        int courseId = in.readInt();
+                        int userId = in.readInt();
+                        out.writeObject(DBAccess.deleteCourse(courseId, userId));
                     }
                 }
 

@@ -21,8 +21,6 @@ public class SemesterFormController {
 
     @FXML
     public void initialize() {
-        // Versteckter Cancel-Button: JavaFX erlaubt dialog.close() (und das X im
-        // Fenster) nur, wenn die DialogPane einen Cancel-Button hat.
         Node cancelButton = dialogPane.lookupButton(ButtonType.CANCEL);
         cancelButton.setVisible(false);
         cancelButton.setManaged(false);

@@ -120,6 +120,39 @@ public class DBAccess {
         return reload(userId);
     }
 
+    public static User saveCourse(Course course, int semesterId, int userId) {
+        boolean isNewCourse = (course.getId() == null);
+        String sql = isNewCourse ? "INSERT INTO course(number, name, semester_fk) VALUES(?, ?, ?)"
+                : "UPDATE course SET number = ?, name = ?, semester_fk = ? WHERE id = ?";
+
+        try (Connection connection = connect();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, course.getNumber());
+            statement.setString(2, course.getName());
+            statement.setInt(3, semesterId);
+            if (!isNewCourse)
+                statement.setInt(4, course.getId());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Failed to save course: " + e.getMessage());
+            return null;
+        }
+        return reload(userId);
+    }
+
+    public static User deleteCourse(int courseId, int userId) {
+        String sql = "DELETE FROM course WHERE id = ?";
+        try (Connection connection = connect();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+                    statement.setInt(1, courseId);
+                    statement.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Failed to delete semester: " + e.getMessage());
+            return null;
+        }
+        return reload(userId);
+    }
+
     public static User reload(Integer userId) {
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT u.id AS user_id, u.username, ");

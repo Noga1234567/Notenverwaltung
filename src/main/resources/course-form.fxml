@@ -61,14 +61,14 @@
             </GridPane>
             <HBox alignment="CENTER_LEFT" spacing="16.0">
                <children>
-                  <Button accessibleText="Fach löschen" minHeight="56.0" minWidth="56.0"
+                  <Button onAction="#deleteCourse" accessibleText="Fach löschen" minHeight="56.0" minWidth="56.0"
                           prefHeight="56.0" prefWidth="56.0"
                           styleClass="semester-delete-button">
                      <graphic>
                         <Label styleClass="font-awesome-icon" text="&#xf2ed;" />
                      </graphic>
                   </Button>
-                  <Button id="courseSaveButton" contentDisplay="LEFT" graphicTextGap="16.0"
+                  <Button id="courseSaveButton" onAction="#saveCourse" contentDisplay="LEFT" graphicTextGap="16.0"
                           maxWidth="Infinity" prefHeight="56.0" styleClass="primary-button"
                           text="Speichern" HBox.hgrow="ALWAYS">
                      <graphic>

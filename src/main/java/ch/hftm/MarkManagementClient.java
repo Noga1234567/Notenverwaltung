@@ -8,6 +8,7 @@ import java.io.ObjectOutputStream;
 import java.net.Socket;
 
 import ch.hftm.MarkManagementServer.RequestType;
+import ch.hftm.data.Course;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 
@@ -90,6 +91,35 @@ public class MarkManagementClient implements AutoCloseable {
 			return (User) in.readObject();
 		} catch (Exception e) {
 			System.out.println("Fehler beim Löschen des Semesters: " + e.getMessage());
+			return null;
+		}
+	}
+
+	public synchronized User saveCourse(Course course, int semesterId, int userId) {
+		try {
+			out.writeObject(RequestType.SAVE_COURSE);
+			out.writeObject(course);
+			out.writeInt(semesterId);
+			out.writeInt(userId);
+			out.flush();
+			out.reset();
+			return (User) in.readObject();
+		} catch (Exception e) {
+			System.out.println("Fehler beim Speichern des Kurses: " + e.getMessage());
+			return null;
+		}
+	}
+
+	public synchronized User deleteCourse(int courseId, int userId) {
+		try {
+			out.writeObject(RequestType.DELETE_COURSE);
+			out.writeInt(courseId);
+			out.writeInt(userId);
+			out.flush();
+			out.reset();
+			return (User) in.readObject();
+		} catch (Exception e) {
+			System.out.println("Fehler beim Löschen des Kurses: " + e.getMessage());
 			return null;
 		}
 	}

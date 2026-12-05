@@ -7,6 +7,8 @@ import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
+import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -23,7 +25,12 @@ public class CourseController {
 
     private int semesterId;
 
-    public void setCourseId(int courseId) throws IOException {
+    private Course selCourse;
+
+    private int courseId;
+
+    public void setCourseId(int courseId) throws IOException, IllegalArgumentException {
+        this.courseId = courseId;
         User user = Objects.requireNonNull(App.getUser(), "No active user");
 
         for (Semester semester : user.getSemester()) {
@@ -32,6 +39,7 @@ public class CourseController {
                     semesterId = semester.getId();
                     courseName.setText(course.getName());
                     populateMarkCards(course.getMarks());
+                    selCourse = course;
                     return;
                 }
             }
@@ -47,8 +55,7 @@ public class CourseController {
         for (Mark mark : marks) {
             hasMarks = true;
             FXMLLoader loader = new FXMLLoader(
-                    MarkCardController.class.getResource("/components/MarkCard.fxml")
-            );
+                    MarkCardController.class.getResource("/components/MarkCard.fxml"));
             HBox card = loader.load();
             MarkCardController controller = loader.getController();
             controller.setMark(mark);
@@ -65,5 +72,21 @@ public class CourseController {
     @FXML
     private void goBack() throws IOException {
         App.setSemesterScene(semesterId);
+    }
+
+    @FXML
+    private void editCourse() throws IOException {
+        App.setEditObject(selCourse);
+        CourseFormDialog.show(courseName.getScene().getWindow(), (event) -> {
+            try {
+                setCourseId(courseId);
+            } catch (IOException | IllegalArgumentException e) {
+                try {
+                    App.setSceneRoot("home");
+                } catch (IOException ex) {
+                    System.out.println("Home konnte nicht geladen werden");
+                }
+            }
+        });
     }
 }
