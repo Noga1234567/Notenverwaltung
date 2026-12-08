@@ -1,7 +1,5 @@
 package ch.hftm;
 
-import ch.hftm.MarkManagementServer.UpdateMarkResult;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -11,6 +9,7 @@ import ch.hftm.MarkManagementServer.RequestType;
 import ch.hftm.data.Course;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
+import ch.hftm.data.Mark;
 
 public class MarkManagementClient implements AutoCloseable {
 
@@ -52,19 +51,6 @@ public class MarkManagementClient implements AutoCloseable {
 
 		}
 
-	}
-
-	public synchronized UpdateMarkResult updateMark(
-			int markId, String exam, double mark, double weight) throws IOException, ClassNotFoundException {
-		out.writeObject(RequestType.UPDATE_MARK);
-		out.writeInt(markId);
-		out.writeObject(exam);
-		out.writeDouble(mark);
-		out.writeDouble(weight);
-		out.flush();
-		out.reset();
-
-		return (UpdateMarkResult) in.readObject();
 	}
 
 	public synchronized User saveSemester(Semester semester, int userId) {
@@ -120,6 +106,35 @@ public class MarkManagementClient implements AutoCloseable {
 			return (User) in.readObject();
 		} catch (Exception e) {
 			System.out.println("Fehler beim Löschen des Kurses: " + e.getMessage());
+			return null;
+		}
+	}
+
+	public synchronized User saveMark(Mark mark, int courseId, int userId) {
+		try {
+			out.writeObject(RequestType.SAVE_MARK);
+			out.writeObject(mark);
+			out.writeInt(courseId);
+			out.writeInt(userId);
+			out.flush();
+			out.reset();
+			return (User) in.readObject();
+		} catch (Exception e) {
+			System.out.println("Fehler beim Speichern der Note: " + e.getMessage());
+			return null;
+		}
+	}
+
+	public synchronized User deleteMark(int markId, int userId) {
+		try {
+			out.writeObject(RequestType.DELETE_MARK);
+			out.writeInt(markId);
+			out.writeInt(userId);
+			out.flush();
+			out.reset();
+			return (User) in.readObject();
+		} catch (Exception e) {
+			System.out.println("Fehler beim Löschen der Note: " + e.getMessage());
 			return null;
 		}
 	}

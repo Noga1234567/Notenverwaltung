@@ -74,12 +74,24 @@ public class CourseController {
 
         @FXML
     private void showMarkForm() throws IOException {
+        App.setEditObject(new Mark());
         MarkFormDialog.show(
                 courseName.getScene().getWindow(),
                 "Note hinzufügen",
                 App.getUser().getCurrentSemester(),
+                selCourse,
                 null,
-                null
+                (event) -> {
+                    try {
+                        setCourseId(courseId);
+                    } catch (IOException | IllegalArgumentException e) {
+                        try {
+                            App.setSceneRoot("home");
+                        } catch (IOException ex) {
+                            System.out.println("Home konnte nicht geladen werden");
+                        }
+                    }
+                }
         );
     }
 

@@ -51,12 +51,25 @@ public class MarkCardController {
     @FXML
     private void editMark(MouseEvent event) throws IOException {
         if (event.getButton() == MouseButton.PRIMARY) {
+            App.setEditObject(mark);
             MarkFormDialog.show(
                 card.getScene().getWindow(),
                 "Note bearbeiten",
                 semester,
                 course,
-                mark
+                mark,
+                    (e) -> {
+                        try {
+                            App.setCourseScene(course.getId());
+                        } catch (IOException ex) {
+                            try {
+                                App.setSceneRoot("home");
+                            } catch (IOException e1) {
+                                System.out.println("Home konnte nicht geladen werden");
+                            }
+                        }
+                    }
+
             );
         }
     }

@@ -3,6 +3,7 @@ package ch.hftm;
 import java.io.IOException;
 
 import ch.hftm.data.Course;
+import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.event.Event;
@@ -90,12 +91,16 @@ public class HomeController {
 
     @FXML
     private void showMarkForm() throws IOException {
+        App.setEditObject(new Mark());
         MarkFormDialog.show(
                 homeRoot.getScene().getWindow(),
                 "Note hinzufügen",
                 App.getUser().getCurrentSemester(),
                 null,
-                null
+                null,
+                (event) -> {
+                    initialize();
+                }
         );
     }
     

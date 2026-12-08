@@ -50,31 +50,6 @@ public class DBAccess {
         return -1; // Return -1 if user not found
     }
 
-    public static boolean saveMark(
-            int userId, int markId, String exam, double mark, double weight) throws SQLException {
-        String sql = """
-                UPDATE mark
-                SET exam = ?, mark = ?, weight = ?
-                WHERE id = ?
-                  AND course_fk IN (
-                      SELECT c.id
-                      FROM course c
-                      JOIN semester s ON s.id = c.semester_fk
-                      WHERE s.user_fk = ? )
-                """;
-
-        try (Connection connection = connect();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, exam);
-            statement.setDouble(2, mark);
-            statement.setDouble(3, weight);
-            statement.setInt(4, markId);
-            statement.setInt(5, userId);
-
-            return statement.executeUpdate() == 1;
-        }
-    }
-
     public static void setCurrentSemester(int userId, int semesterId) throws SQLException {
         String sql = "UPDATE user SET current_semester_fk = ? WHERE id = ?";
         try (Connection connection = connect();
@@ -147,7 +122,41 @@ public class DBAccess {
                     statement.setInt(1, courseId);
                     statement.executeUpdate();
         } catch (SQLException e) {
-            System.out.println("Failed to delete semester: " + e.getMessage());
+            System.out.println("Failed to delete course: " + e.getMessage());
+            return null;
+        }
+        return reload(userId);
+    }
+
+    public static User saveMark(Mark mark, int courseId, int userId) {
+        boolean isNewMark = (mark.getId() == null);
+        String sql = isNewMark ? "INSERT INTO mark(exam, mark, weight, course_fk) VALUES(?, ?, ?, ?)"
+                : "UPDATE mark SET exam = ?, mark = ?, weight = ?, course_fk = ? WHERE id = ?";
+
+        try (Connection connection = connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, mark.getExam());
+            statement.setDouble(2, mark.getMark());
+            statement.setDouble(3, mark.getWeight());
+            statement.setInt(4, courseId);
+            if (!isNewMark)
+                statement.setInt(5, mark.getId());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Failed to save mark: " + e.getMessage());
+            return null;
+        }
+        return reload(userId);
+    }
+
+    public static User deleteMark(int markId, int userId) {
+        String sql = "DELETE FROM mark WHERE id = ?";
+        try (Connection connection = connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, markId);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Failed to delete mark: " + e.getMessage());
             return null;
         }
         return reload(userId);

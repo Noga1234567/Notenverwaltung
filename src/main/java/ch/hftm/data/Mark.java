@@ -41,6 +41,7 @@ public class Mark extends TreeEntry implements Serializable {
         this.weight = weight;
     }
 
+
     @Override
     public String getDetails() {
         return exam + ": " + mark;

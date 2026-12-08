@@ -43,6 +43,7 @@
 .home-action-card {
     -fx-background-color: white;
     -fx-background-insets: 0;
+    -fx-cursor:hand;
     -fx-background-radius: 24px;
     -fx-border-color: transparent;
     -fx-border-width: 0;
