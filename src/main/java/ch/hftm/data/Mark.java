@@ -2,7 +2,7 @@ package ch.hftm.data;
 
 import java.io.Serializable;
 
-public class Mark extends TreeEntry implements Serializable {
+public class Mark extends EditObject implements Serializable {
 
     private Integer id;
     private String exam;
@@ -39,21 +39,5 @@ public class Mark extends TreeEntry implements Serializable {
 
     public void setWeight(double weight) {
         this.weight = weight;
-    }
-
-
-    @Override
-    public String getDetails() {
-        return exam + ": " + mark;
-    }
-
-    @Override
-    public String getType() {
-        return "Mark";
-    }
-
-    @Override
-    public String getTypeAndTitle() {
-        return "Mark for Exam " + exam + " (" + mark + ")";
     }
 }

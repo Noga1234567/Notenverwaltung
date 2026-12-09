@@ -7,8 +7,10 @@ import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.DialogEvent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -72,7 +74,7 @@ public class CourseController {
         App.setSemesterScene(semesterId);
     }
 
-        @FXML
+    @FXML
     private void showMarkForm() throws IOException {
         App.setEditObject(new Mark());
         MarkFormDialog.show(
@@ -81,24 +83,17 @@ public class CourseController {
                 App.getUser().getCurrentSemester(),
                 selCourse,
                 null,
-                (event) -> {
-                    try {
-                        setCourseId(courseId);
-                    } catch (IOException | IllegalArgumentException e) {
-                        try {
-                            App.setSceneRoot("home");
-                        } catch (IOException ex) {
-                            System.out.println("Home konnte nicht geladen werden");
-                        }
-                    }
-                }
-        );
+                getReloadEvent());
     }
 
     @FXML
     private void editCourse() throws IOException {
         App.setEditObject(selCourse);
-        CourseFormDialog.show(courseName.getScene().getWindow(), (event) -> {
+        CourseFormDialog.show(courseName.getScene().getWindow(), getReloadEvent());
+    }
+
+    private EventHandler<DialogEvent> getReloadEvent() {
+        return (event) -> {
             try {
                 setCourseId(courseId);
             } catch (IOException | IllegalArgumentException e) {
@@ -108,6 +103,6 @@ public class CourseController {
                     System.out.println("Home konnte nicht geladen werden");
                 }
             }
-        });
+        };
     }
 }

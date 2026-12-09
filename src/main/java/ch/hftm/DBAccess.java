@@ -31,7 +31,7 @@ public class DBAccess {
             System.out.println("Failed to find user by username: " + e.getMessage());
         }
 
-        return insertUser(username); // Insert the user if not found
+        return insertUser(username);
 
     }
 
@@ -41,13 +41,12 @@ public class DBAccess {
             pstmt.setString(1, username);
             ResultSet rs = pstmt.executeQuery();
             if (rs.next()) {
-                // User inserted successfully
                 return rs.getInt("id");
             }
         } catch (SQLException e) {
             System.out.println("Failed to insert user: " + e.getMessage());
         }
-        return -1; // Return -1 if user not found
+        return -1;
     }
 
     public static void setCurrentSemester(int userId, int semesterId) throws SQLException {

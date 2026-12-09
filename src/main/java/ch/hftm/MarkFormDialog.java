@@ -21,7 +21,8 @@ final class MarkFormDialog {
     private MarkFormDialog() {
     }
 
-    static void show(Window owner, String title, Semester semester, Course course, Mark mark, EventHandler<DialogEvent> closeDialogEvent) throws IOException {
+    static void show(Window owner, String title, Semester semester, Course course, Mark mark,
+            EventHandler<DialogEvent> closeDialogEvent) throws IOException {
         User user = Objects.requireNonNull(App.getUser(), "No active user");
         FXMLLoader loader = new FXMLLoader(MarkFormDialog.class.getResource("/mark-form.fxml"));
         DialogPane dialogPane = loader.load();

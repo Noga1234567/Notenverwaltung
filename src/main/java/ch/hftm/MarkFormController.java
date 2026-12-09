@@ -1,6 +1,5 @@
 package ch.hftm;
 
-import java.awt.*;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -10,9 +9,9 @@ import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.TextField;
 import javafx.util.StringConverter;
-import javafx.scene.control.Dialog;
 
 public class MarkFormController {
 
@@ -144,7 +143,7 @@ public class MarkFormController {
     }
 
     @FXML
-    private void saveMark(){
+    private void saveMark() {
         Course course = courseSelect.getValue();
         String mark = markValue.getText();
         String name = examName.getText();
@@ -152,13 +151,13 @@ public class MarkFormController {
         if (course != null && weight != null && markValid(mark)) {
             double markDouble = Double.parseDouble(mark);
             Mark m = App.getEditObject() instanceof Mark ? (Mark) App.getEditObject() : null;
-            if(m != null){
+            if (m != null) {
                 m.setExam(name);
                 m.setWeight(weight);
                 m.setMark(markDouble);
                 User user = App.getClient().saveMark(m, course.getId(), App.getUser().getId());
                 App.setUser(user);
-                if(dialog != null)
+                if (dialog != null)
                     dialog.close();
             }
         } else {
@@ -166,13 +165,13 @@ public class MarkFormController {
         }
     }
 
-    private boolean markValid(String mark){
-        if (mark != null && ! mark.isEmpty()){
-            try{
+    private boolean markValid(String mark) {
+        if (mark != null && !mark.isEmpty()) {
+            try {
                 double markDouble = Double.parseDouble(mark);
-                if(markDouble >= 1 && markDouble <= 6)
+                if (markDouble >= 1 && markDouble <= 6)
                     return true;
-            } catch(NumberFormatException e){
+            } catch (NumberFormatException e) {
                 return false;
             }
         }
@@ -181,12 +180,12 @@ public class MarkFormController {
     }
 
     @FXML
-    private void deleteMark(){
+    private void deleteMark() {
         Mark m = App.getEditObject() instanceof Mark ? (Mark) App.getEditObject() : null;
-        if(m != null){
+        if (m != null) {
             User user = App.getClient().deleteMark(m.getId(), App.getUser().getId());
             App.setUser(user);
-            if(dialog != null)
+            if (dialog != null)
                 dialog.close();
         }
     }

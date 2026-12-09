@@ -56,12 +56,10 @@ public class CourseCardController {
     }
 
     private String getAverageStyleClass(double grade) {
-        if (grade >= 5.0) {
+        if (grade >= 5.0)
             return "course-card-average-high";
-        }
-        if (grade >= 4.0) {
+        if (grade >= 4.0)
             return "course-card-average-good";
-        }
         return "course-card-average-low";
     }
 }

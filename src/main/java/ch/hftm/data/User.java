@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-public class User implements Serializable { 
+public class User implements Serializable {
 
     private int id;
     private String username;

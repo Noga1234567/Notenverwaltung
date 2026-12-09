@@ -2,10 +2,8 @@ package ch.hftm;
 
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.io.Serializable;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.sql.SQLException;
 
 import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
@@ -32,11 +30,11 @@ public class MarkManagementServer {
     public MarkManagementServer() {
         int port = 1234;
 
-        try (ServerSocket server = new ServerSocket(port)){
+        try (ServerSocket server = new ServerSocket(port)) {
             System.out.println("Server ist am Laufen");
-            while(true){
+            while (true) {
                 Socket socket = server.accept();
-                new Thread(() -> handleRequest(socket)).start();//mehrere gleichzeitige Anfragen
+                new Thread(() -> handleRequest(socket)).start();// mehrere gleichzeitige Anfragen
             }
         } catch (Exception e) {
             e.printStackTrace();

@@ -2,7 +2,7 @@ package ch.hftm;
 
 import java.io.IOException;
 
-import ch.hftm.data.TreeEntry;
+import ch.hftm.data.EditObject;
 import ch.hftm.data.User;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -15,18 +15,18 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
-    private static  MarkManagementClient client;
+    private static MarkManagementClient client;
 
     private static User user;
 
-    private static TreeEntry editObject;
+    private static EditObject editObject;
 
     public static void main(String[] args) {
         launch();
     }
 
     @Override
-    public void start(Stage stage) throws IOException {        
+    public void start(Stage stage) throws IOException {
         try {
             client = new MarkManagementClient("localhost", 1234);
         } catch (IOException e) {
@@ -81,11 +81,11 @@ public class App extends Application {
         App.user = user;
     }
 
-    public static TreeEntry getEditObject() {
+    public static EditObject getEditObject() {
         return editObject;
     }
 
-    public static void setEditObject(TreeEntry editObject) {
+    public static void setEditObject(EditObject editObject) {
         App.editObject = editObject;
     }
 
@@ -97,4 +97,3 @@ public class App extends Application {
     }
 
 }
-

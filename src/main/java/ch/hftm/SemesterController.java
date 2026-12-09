@@ -4,8 +4,6 @@ import java.io.IOException;
 
 import ch.hftm.data.Course;
 import ch.hftm.data.Semester;
-import javafx.event.Event;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Dialog;
@@ -61,11 +59,11 @@ public class SemesterController {
     private void showCourseForm() throws IOException {
         App.setEditObject(new Course());
         CourseFormDialog.show(semesterName.getScene().getWindow(), (event) -> {
-                try {
-                    setSemesterId(semesterId);
-                } catch (IOException e) {
-                    System.out.println("Fehler beim Neuladen der Seite");
-                }
+            try {
+                setSemesterId(semesterId);
+            } catch (IOException e) {
+                System.out.println("Fehler beim Neuladen der Seite");
+            }
         });
     }
 
@@ -98,7 +96,7 @@ public class SemesterController {
                     System.out.println("Home konnte nicht geladen werden");
                 }
             }
-            
+
         });
         dialog.show();
     }

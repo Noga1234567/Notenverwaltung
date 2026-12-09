@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-public class Semester extends TreeEntry implements Serializable {
+public class Semester extends EditObject implements Serializable {
     private Integer id;
     private String name;
 
@@ -13,6 +13,7 @@ public class Semester extends TreeEntry implements Serializable {
     public Integer getId() {
         return id;
     }
+
     public void setId(Integer id) {
         this.id = id;
     }
@@ -49,20 +50,4 @@ public class Semester extends TreeEntry implements Serializable {
         }
         return "-";
     }
-
-    @Override
-    public String getDetails() {
-        return name;
-    }
-
-    @Override
-    public String getType() {
-        return "Semester";
-    }
-
-    @Override
-    public String getTypeAndTitle() {
-        return "Semester " + name;
-    }
-
 }

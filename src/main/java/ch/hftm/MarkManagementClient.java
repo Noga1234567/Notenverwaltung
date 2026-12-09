@@ -7,9 +7,9 @@ import java.net.Socket;
 
 import ch.hftm.MarkManagementServer.RequestType;
 import ch.hftm.data.Course;
+import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
-import ch.hftm.data.Mark;
 
 public class MarkManagementClient implements AutoCloseable {
 
@@ -48,9 +48,7 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 		} catch (Exception e) {
 			System.out.println("Fehler beim speichern des aktuellen Semesters: " + e.getMessage());
-
 		}
-
 	}
 
 	public synchronized User saveSemester(Semester semester, int userId) {

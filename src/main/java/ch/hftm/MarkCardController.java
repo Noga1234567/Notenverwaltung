@@ -3,8 +3,8 @@ package ch.hftm;
 import java.io.IOException;
 import java.math.BigDecimal;
 
-import ch.hftm.data.Mark;
 import ch.hftm.data.Course;
+import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
@@ -53,11 +53,11 @@ public class MarkCardController {
         if (event.getButton() == MouseButton.PRIMARY) {
             App.setEditObject(mark);
             MarkFormDialog.show(
-                card.getScene().getWindow(),
-                "Note bearbeiten",
-                semester,
-                course,
-                mark,
+                    card.getScene().getWindow(),
+                    "Note bearbeiten",
+                    semester,
+                    course,
+                    mark,
                     (e) -> {
                         try {
                             App.setCourseScene(course.getId());

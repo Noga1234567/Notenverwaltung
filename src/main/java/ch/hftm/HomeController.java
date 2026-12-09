@@ -6,8 +6,6 @@ import ch.hftm.data.Course;
 import ch.hftm.data.Mark;
 import ch.hftm.data.Semester;
 import ch.hftm.data.User;
-import javafx.event.Event;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -70,7 +68,7 @@ public class HomeController {
         });
         dialog.show();
     }
-    
+
     @FXML
     private void showCourses() throws IOException {
         Semester currentSemester = App.getUser().getCurrentSemester();
@@ -80,12 +78,12 @@ public class HomeController {
         }
         App.setSemesterScene(currentSemester.getId());
     }
-    
+
     @FXML
     private void showCourseForm() throws IOException {
         App.setEditObject(new Course());
         CourseFormDialog.show(homeRoot.getScene().getWindow(), (event) -> {
-                initialize();
+            initialize();
         });
     }
 
@@ -100,10 +98,9 @@ public class HomeController {
                 null,
                 (event) -> {
                     initialize();
-                }
-        );
+                });
     }
-    
+
     @FXML
     private void logout() throws IOException {
         App.setUser(null);
