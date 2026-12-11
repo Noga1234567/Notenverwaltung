@@ -113,7 +113,7 @@ public class MarkFormController {
             courseSelect.getItems().setAll(semester.getCourses());
             if (preferredCourse != null) {
                 Course matchingCourse = semester.getCourses().stream()
-                        .filter(course -> course.getId() == preferredCourse.getId())
+                        .filter(course -> course.getId().equals(preferredCourse.getId()))
                         .findFirst()
                         .orElse(null);
                 if (matchingCourse != null) {
@@ -156,12 +156,11 @@ public class MarkFormController {
                 m.setWeight(weight);
                 m.setMark(markDouble);
                 User user = App.getClient().saveMark(m, course.getId(), App.getUser().getId());
-                App.setUser(user);
-                if (dialog != null)
+                if (App.updateUser(user) && dialog != null)
                     dialog.close();
             }
         } else {
-            App.showError("Bitte wählen einen Kurs und eine Gewichtung und gib eine gültige Note ein");
+            App.showError("Bitte wähle ein Fach und eine Gewichtung und gib eine gültige Note zwischen 1 und 6 ein.");
         }
     }
 
@@ -182,10 +181,9 @@ public class MarkFormController {
     @FXML
     private void deleteMark() {
         Mark m = App.getEditObject() instanceof Mark ? (Mark) App.getEditObject() : null;
-        if (m != null) {
+        if (m != null && m.getId() != null) {
             User user = App.getClient().deleteMark(m.getId(), App.getUser().getId());
-            App.setUser(user);
-            if (dialog != null)
+            if (App.updateUser(user) && dialog != null)
                 dialog.close();
         }
     }

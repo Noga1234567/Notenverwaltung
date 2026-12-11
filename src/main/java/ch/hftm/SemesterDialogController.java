@@ -1,7 +1,6 @@
 package ch.hftm;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.Objects;
 
 import ch.hftm.data.Semester;
@@ -65,7 +64,8 @@ public class SemesterDialogController {
             try {
                 setUser(App.getUser(), this.dialog);
             } catch (IOException e) {
-                System.out.println("Semseter konnte nicht neu geladen werden");
+                System.out.println("Could not reload semesters: " + e.getMessage());
+                App.showError(App.VIEW_ERROR);
             }
         });
         dialog.show();

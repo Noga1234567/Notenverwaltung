@@ -64,22 +64,20 @@ public class CourseFormController {
                 course.setNumber(number);
                 course.setName(name);
                 User user = App.getClient().saveCourse(course, semester.getId(), App.getUser().getId());
-                App.setUser(user);
-                if (dialog != null)
+                if (App.updateUser(user) && dialog != null)
                     dialog.close();
             }
         } else {
-            App.showError("Bitte gib einen gültigen Namen für den Kurs ein und wählen Sie ein Schuljahr.");
+            App.showError("Bitte gib einen gültigen Namen für das Fach ein und wähle ein Schuljahr.");
         }
     }
 
     @FXML
     private void deleteCourse() {
         Course course = App.getEditObject() instanceof Course ? (Course) App.getEditObject() : null;
-        if (course != null) {
+        if (course != null && course.getId() != null) {
             User user = App.getClient().deleteCourse(course.getId(), App.getUser().getId());
-            App.setUser(user);
-            if (dialog != null)
+            if (App.updateUser(user) && dialog != null)
                 dialog.close();
         }
     }

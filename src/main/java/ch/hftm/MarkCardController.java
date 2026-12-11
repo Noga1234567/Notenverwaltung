@@ -65,7 +65,8 @@ public class MarkCardController {
                             try {
                                 App.setSceneRoot("home");
                             } catch (IOException e1) {
-                                System.out.println("Home konnte nicht geladen werden");
+                                System.out.println("Could not load home view: " + e1.getMessage());
+                                App.showError(App.VIEW_ERROR);
                             }
                         }
                     }

@@ -40,22 +40,11 @@ public class Course extends EditObject implements Serializable {
         return marks;
     }
 
-    public void setMarks(List<Mark> marks) {
-        this.marks = marks;
-    }
-
     public Double getAverage() {
         double totalWeightedMarks = marks.stream().mapToDouble(m -> m.getMark() * m.getWeight()).sum();
         double totalWeight = marks.stream().mapToDouble(m -> m.getWeight()).sum();
         if (totalWeight > 0)
             return totalWeightedMarks / totalWeight;
-        return null;
-    }
-
-    public String getAverageString() {
-        Double average = getAverage();
-        if (average != null)
-            return String.format("%.2f", average);
         return null;
     }
 }

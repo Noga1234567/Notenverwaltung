@@ -24,7 +24,8 @@ public class LoginController {
                 try {
                     login();
                 } catch (IOException ex) {
-                    ex.printStackTrace();
+                    System.out.println("Could not load home view: " + ex.getMessage());
+                    App.showError(App.VIEW_ERROR);
                 }
             }
         });
@@ -44,10 +45,11 @@ public class LoginController {
     private void login() throws IOException {
         String username = usernameInput.getText();
         if (username == null || username.isEmpty()) {
-            System.out.println("Benutzernamen leer");
+            App.showError("Bitte gib einen Benutzernamen ein.");
+        } else if (App.getClient() == null) {
+            App.showError(App.SERVER_ERROR);
         } else {
             User user = App.getClient().getUser(username);
-            System.out.println(user);
             if (user != null) {
                 System.out.println("User found: " + user.getUsername() + " with ID: " + user.getId());
 
@@ -55,7 +57,7 @@ public class LoginController {
                 App.setSceneRoot("home");
 
             } else {
-                System.out.println("User not found.");
+                App.showError("Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.");
             }
         }
     }

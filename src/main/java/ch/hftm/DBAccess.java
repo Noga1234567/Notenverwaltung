@@ -16,7 +16,7 @@ import ch.hftm.data.User;
 public class DBAccess {
 
     private static Connection connect() throws SQLException {
-        return DriverManager.getConnection("jdbc:sqlite:src/main/resources/DB/marks.db");
+        return DriverManager.getConnection("jdbc:sqlite:src/main/resources/DB/marks.db?foreign_keys=on");
     }
 
     public static int findUserIdByUsername(String username) {
@@ -228,7 +228,7 @@ public class DBAccess {
             }
             return user;
         } catch (SQLException e) {
-            System.out.println("Failed to load tasks from the database " + e);
+            System.out.println("Failed to load user: " + e.getMessage());
             return null;
         }
     }

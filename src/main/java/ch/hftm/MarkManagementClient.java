@@ -33,12 +33,12 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Abrufen des Benutzers: " + e.getMessage());
+			System.out.println("Failed to get user: " + e.getMessage());
 			return null;
 		}
 	}
 
-	public synchronized void setCurrentSemesterId(int userId, int semesterId) {
+	public synchronized boolean setCurrentSemesterId(int userId, int semesterId) {
 
 		try {
 			out.writeObject(RequestType.SET_CURRENT_SEMESTER);
@@ -46,8 +46,10 @@ public class MarkManagementClient implements AutoCloseable {
 			out.writeInt(semesterId);
 			out.flush();
 			out.reset();
+			return true;
 		} catch (Exception e) {
-			System.out.println("Fehler beim speichern des aktuellen Semesters: " + e.getMessage());
+			System.out.println("Failed to set current semester: " + e.getMessage());
+			return false;
 		}
 	}
 
@@ -60,7 +62,7 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Speichern des Semesters: " + e.getMessage());
+			System.out.println("Failed to save semester: " + e.getMessage());
 			return null;
 		}
 	}
@@ -74,7 +76,7 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Löschen des Semesters: " + e.getMessage());
+			System.out.println("Failed to delete semester: " + e.getMessage());
 			return null;
 		}
 	}
@@ -89,7 +91,7 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Speichern des Kurses: " + e.getMessage());
+			System.out.println("Failed to save course: " + e.getMessage());
 			return null;
 		}
 	}
@@ -103,7 +105,7 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Löschen des Kurses: " + e.getMessage());
+			System.out.println("Failed to delete course: " + e.getMessage());
 			return null;
 		}
 	}
@@ -118,7 +120,7 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Speichern der Note: " + e.getMessage());
+			System.out.println("Failed to save mark: " + e.getMessage());
 			return null;
 		}
 	}
@@ -132,13 +134,13 @@ public class MarkManagementClient implements AutoCloseable {
 			out.reset();
 			return (User) in.readObject();
 		} catch (Exception e) {
-			System.out.println("Fehler beim Löschen der Note: " + e.getMessage());
+			System.out.println("Failed to delete mark: " + e.getMessage());
 			return null;
 		}
 	}
 
 	@Override
-	public void close() throws Exception {
+	public void close() throws IOException {
 		socket.close();
 	}
 

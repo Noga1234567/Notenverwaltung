@@ -42,7 +42,7 @@ public class User implements Serializable {
         }
 
         for (Semester current : semester) {
-            if (current.getId() == currentSemesterId) {
+            if (currentSemesterId.equals(current.getId())) {
                 return current;
             }
         }
@@ -51,10 +51,6 @@ public class User implements Serializable {
 
     public List<Semester> getSemester() {
         return semester;
-    }
-
-    public void setSemester(List<Semester> semester) {
-        this.semester = semester;
     }
 
 }

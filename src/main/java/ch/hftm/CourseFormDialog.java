@@ -3,6 +3,7 @@ package ch.hftm;
 import java.io.IOException;
 import java.util.Objects;
 
+import ch.hftm.data.Semester;
 import ch.hftm.data.User;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -18,7 +19,8 @@ final class CourseFormDialog {
     private CourseFormDialog() {
     }
 
-    static void show(Window owner, EventHandler<DialogEvent> closeDialogEvent) throws IOException {
+    static void show(Window owner, Semester selectedSemester, EventHandler<DialogEvent> closeDialogEvent)
+            throws IOException {
         User user = Objects.requireNonNull(App.getUser(), "No active user");
         FXMLLoader loader = new FXMLLoader(
                 CourseFormDialog.class.getResource("/course-form.fxml")
@@ -27,7 +29,7 @@ final class CourseFormDialog {
         Dialog<Void> dialog = new Dialog<>();
 
         CourseFormController controller = loader.getController();
-        controller.setSemesters(user.getSemester(), user.getCurrentSemester(), dialog);
+        controller.setSemesters(user.getSemester(), selectedSemester, dialog);
 
         dialog.initOwner(owner);
         dialog.setTitle("Fach hinzufügen / bearbeiten");

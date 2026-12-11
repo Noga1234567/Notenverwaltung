@@ -41,10 +41,13 @@ public class SemesterCardController {
         currentBadge.setManaged(showCurrentBadge);
         if (dialog != null) {
             card.setOnMouseClicked(event -> {
-                if (App.getUser().getCurrentSemesterId() != semester.getId()) {
-                    App.getUser().setCurrentSemesterId(semester.getId());
-                    App.getClient().setCurrentSemesterId(App.getUser().getId(), semester.getId());
-                    dialog.close();
+                if (!semester.getId().equals(App.getUser().getCurrentSemesterId())) {
+                    if (App.getClient().setCurrentSemesterId(App.getUser().getId(), semester.getId())) {
+                        App.getUser().setCurrentSemesterId(semester.getId());
+                        dialog.close();
+                    } else {
+                        App.showError("Das Schuljahr konnte nicht gewechselt werden. Bitte versuche es erneut.");
+                    }
                 }
             });
             card.setCursor(Cursor.HAND);

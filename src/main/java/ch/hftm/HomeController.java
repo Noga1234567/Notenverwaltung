@@ -82,7 +82,7 @@ public class HomeController {
     @FXML
     private void showCourseForm() throws IOException {
         App.setEditObject(new Course());
-        CourseFormDialog.show(homeRoot.getScene().getWindow(), (event) -> {
+        CourseFormDialog.show(homeRoot.getScene().getWindow(), App.getUser().getCurrentSemester(), (event) -> {
             initialize();
         });
     }

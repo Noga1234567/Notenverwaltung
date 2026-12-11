@@ -23,11 +23,9 @@ public class SemesterController {
     private int semesterId;
 
     public void setSemesterId(int semesterId) throws IOException {
-        Semester semester = App.getUser().getSemester().stream()
-                .filter(candidate -> candidate.getId() == semesterId)
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Semester not found for the current user: " + semesterId));
+        Semester semester = findSemester(semesterId);
+        if (semester == null)
+            throw new IllegalArgumentException("Semester not found for the current user: " + semesterId);
 
         this.semesterId = semesterId;
         semesterName.setText(semester.getName());
@@ -50,6 +48,13 @@ public class SemesterController {
         }
     }
 
+    private Semester findSemester(int semesterId) {
+        return App.getUser().getSemester().stream()
+                .filter(semester -> semester.getId() == semesterId)
+                .findFirst()
+                .orElse(null);
+    }
+
     @FXML
     private void goBack() throws IOException {
         App.setSceneRoot("home");
@@ -58,18 +63,19 @@ public class SemesterController {
     @FXML
     private void showCourseForm() throws IOException {
         App.setEditObject(new Course());
-        CourseFormDialog.show(semesterName.getScene().getWindow(), (event) -> {
+        CourseFormDialog.show(semesterName.getScene().getWindow(), findSemester(semesterId), (event) -> {
             try {
                 setSemesterId(semesterId);
             } catch (IOException e) {
-                System.out.println("Fehler beim Neuladen der Seite");
+                System.out.println("Could not reload semester view: " + e.getMessage());
+                App.showError(App.VIEW_ERROR);
             }
         });
     }
 
     @FXML
     private void editSemester() throws IOException {
-        App.setEditObject(App.getUser().getCurrentSemester());
+        App.setEditObject(findSemester(semesterId));
         FXMLLoader loader = new FXMLLoader(
                 SemesterFormController.class.getResource("/semester-form.fxml"));
         DialogPane dialogPane = loader.load();
@@ -83,17 +89,15 @@ public class SemesterController {
         dialog.setResizable(false);
         dialog.setWidth(520);
         dialog.setOnCloseRequest((event) -> {
-            Semester semester = App.getUser().getSemester().stream()
-                    .filter(s -> s.getId() == semesterId)
-                    .findFirst()
-                    .orElse(null);
+            Semester semester = findSemester(semesterId);
             if (semester != null) {
                 semesterName.setText(semester.getName());
             } else {
                 try {
                     App.setSceneRoot("home");
                 } catch (IOException e) {
-                    System.out.println("Home konnte nicht geladen werden");
+                    System.out.println("Could not load home view: " + e.getMessage());
+                    App.showError(App.VIEW_ERROR);
                 }
             }
 

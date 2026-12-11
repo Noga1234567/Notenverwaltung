@@ -43,8 +43,7 @@ public class SemesterFormController {
             if (semester != null) {
                 semester.setName(name);
                 User user = App.getClient().saveSemester(semester, App.getUser().getId());
-                App.setUser(user);
-                if (dialog != null)
+                if (App.updateUser(user) && dialog != null)
                     dialog.close();
             }
         } else {
@@ -55,10 +54,9 @@ public class SemesterFormController {
     @FXML
     private void deleteSemester() {
         Semester semester = App.getEditObject() instanceof Semester ? (Semester) App.getEditObject() : null;
-        if (semester != null) {
+        if (semester != null && semester.getId() != null) {
             User user = App.getClient().deleteSemester(semester.getId(), App.getUser().getId());
-            App.setUser(user);
-            if (dialog != null)
+            if (App.updateUser(user) && dialog != null)
                 dialog.close();
         }
     }

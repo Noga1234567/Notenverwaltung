@@ -1,5 +1,6 @@
 package ch.hftm;
 
+import java.io.EOFException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
@@ -31,7 +32,7 @@ public class MarkManagementServer {
         int port = 1234;
 
         try (ServerSocket server = new ServerSocket(port)) {
-            System.out.println("Server ist am Laufen");
+            System.out.println("Server is running on port " + port);
             while (true) {
                 Socket socket = server.accept();
                 new Thread(() -> handleRequest(socket)).start();// mehrere gleichzeitige Anfragen
@@ -102,6 +103,8 @@ public class MarkManagementServer {
                 out.reset();
             }
 
+        } catch (EOFException e) {
+            System.out.println("Client disconnected");
         } catch (Exception e) {
             e.printStackTrace();
         }

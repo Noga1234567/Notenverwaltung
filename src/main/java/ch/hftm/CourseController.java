@@ -23,7 +23,7 @@ public class CourseController {
     @FXML
     private VBox markCards;
 
-    private int semesterId;
+    private Semester selSemester;
 
     private Course selCourse;
 
@@ -36,7 +36,7 @@ public class CourseController {
         for (Semester semester : user.getSemester()) {
             for (Course course : semester.getCourses()) {
                 if (course.getId() == courseId) {
-                    semesterId = semester.getId();
+                    selSemester = semester;
                     courseName.setText(course.getName());
                     populateMarkCards(semester, course);
                     selCourse = course;
@@ -71,7 +71,7 @@ public class CourseController {
 
     @FXML
     private void goBack() throws IOException {
-        App.setSemesterScene(semesterId);
+        App.setSemesterScene(selSemester.getId());
     }
 
     @FXML
@@ -80,7 +80,7 @@ public class CourseController {
         MarkFormDialog.show(
                 courseName.getScene().getWindow(),
                 "Note hinzufügen",
-                App.getUser().getCurrentSemester(),
+                selSemester,
                 selCourse,
                 null,
                 getReloadEvent());
@@ -89,7 +89,7 @@ public class CourseController {
     @FXML
     private void editCourse() throws IOException {
         App.setEditObject(selCourse);
-        CourseFormDialog.show(courseName.getScene().getWindow(), getReloadEvent());
+        CourseFormDialog.show(courseName.getScene().getWindow(), selSemester, getReloadEvent());
     }
 
     private EventHandler<DialogEvent> getReloadEvent() {
@@ -100,7 +100,8 @@ public class CourseController {
                 try {
                     App.setSceneRoot("home");
                 } catch (IOException ex) {
-                    System.out.println("Home konnte nicht geladen werden");
+                    System.out.println("Could not load home view: " + ex.getMessage());
+                    App.showError(App.VIEW_ERROR);
                 }
             }
         };

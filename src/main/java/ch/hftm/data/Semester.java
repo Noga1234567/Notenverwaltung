@@ -3,6 +3,7 @@ package ch.hftm.data;
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 
 public class Semester extends EditObject implements Serializable {
     private Integer id;
@@ -30,10 +31,6 @@ public class Semester extends EditObject implements Serializable {
         return courses;
     }
 
-    public void setCourses(List<Course> courses) {
-        this.courses = courses;
-    }
-
     public String getAverageString() {
         if (!courses.isEmpty()) {
             Double totalAverage = 0d;
@@ -45,8 +42,8 @@ public class Semester extends EditObject implements Serializable {
                     count++;
                 }
             }
-            if (count > 1)
-                return String.format("%.2f", totalAverage / count);
+            if (count > 0)
+                return String.format(Locale.ROOT, "%.2f", totalAverage / count);
         }
         return "-";
     }

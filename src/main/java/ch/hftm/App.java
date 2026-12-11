@@ -14,6 +14,9 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
+    public static final String SERVER_ERROR = "Keine Verbindung zum Server. Bitte starte den Server und danach die App neu.";
+    public static final String VIEW_ERROR = "Die Ansicht konnte nicht aktualisiert werden.";
+
     private static Scene scene;
     private static MarkManagementClient client;
 
@@ -30,7 +33,8 @@ public class App extends Application {
         try {
             client = new MarkManagementClient("localhost", 1234);
         } catch (IOException e) {
-            System.out.println("Fehler beim Verbinden mit dem Server: " + e.getMessage());
+            System.out.println("Could not connect to the server: " + e.getMessage());
+            showError(SERVER_ERROR);
         }
         scene = new Scene(loadFXML("login"), 640, 768);
         stage.setScene(scene);
@@ -81,6 +85,15 @@ public class App extends Application {
         App.user = user;
     }
 
+    public static boolean updateUser(User updatedUser) {
+        if (updatedUser == null) {
+            showError("Die Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.");
+            return false;
+        }
+        user = updatedUser;
+        return true;
+    }
+
     public static EditObject getEditObject() {
         return editObject;
     }
@@ -91,6 +104,7 @@ public class App extends Application {
 
     public static void showError(String message) {
         Alert alert = new Alert(AlertType.ERROR);
+        alert.setTitle("Fehler");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
