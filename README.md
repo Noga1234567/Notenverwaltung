@@ -1,26 +1,26 @@
-# Mein JavaFX Projekt
-Diese Projekt wurde mit dem Maven Archetype "hftm-archetype-javafx-basic" erstellt.
+# Notenverwaltung
 
-Bevor du die Maven-Befehle unten ausführst, solltest du prüfen, dass im pom.xml das Property project.mainclass korrekt angegeben ist!  
+*von Jasmine Fussen, Noa Gasche, Oliver Kälin, Oliver Meyer*
 
-## Start des Projekts aus Entwicklungsumgebung  
-Du kannst deine MainApp-Klasse direkt über die IDE starten oder folgenden Maven-Befehl ausführen:
+## Beschreibung
+In dieser Applikation können für verschiedene Benutzer die Noten verwaltet werden. Jeder Benutzer kann mehrere Semester/Schuljahre erfasen. Darin können mehrere Kurse erfasst werden und pro Kurs können mehrere Noten erfasst werden.
+Benutzer werden automatisch erstellt, wenn bei der Anmeldung ein neuer Benutzername eingegeben wird.
 
-    mvn javafx:run
+## Bedienung
 
-## Datenbankschema
-Der Einfachheit halber verwalten wir das Datenbankschema in DBeaver. Zur Referenz wird das DB-File `src/main/resources/DB/marks.db` auf Git getrackt. Das Schema ist im gleichen Ordner in der Datei `schema.sql` abgelegt. Beispieldaten können mit dem Script in `seed.sql` generiert werden. DBeaver SQL-Editor öffnen -> Script einfügen -> Execute SQL Script (Alt+X).
+### Datenbank
+Die Daten werden im DB-File `src/main/resources/DB/marks.db` gespeichert. Dies ist im Projekt bereits mit Beispieldaten enthalten. Für die Erstellung einer neuen DB gibt es im gleichen Ordner die Datei `schema.sql`. Mit dem File `seed.sql` können in einer neuen DB direkt Beispieldaten eingefügt werden.
 
-  
-## Erzeugen einer Auslieferung
-Du kannst dein Projekt mit folgendem Befehl in ein auslieferbares Programm packen:  
+### App
+Damit die App/der Client sich mit der DB verbinden kann, muss zuerst der Server gestartet werden (`src/main/java/ch/hftm/MarkManagementServer.java`).
+Danach kann die App (`src/main/java/ch/hftm/App.java`) gestartet werden.
 
-    mvn javafx:jlink
+## Entwicklung
+Deklaration zum Vorgehen der Entwicklung der App.
 
-Anschliessend befindet sich dein aulieferbares Programm unter ``target/App`` und ein bereits verpacktes ZIP-Archiv unter ``target/AppArchive.zip``. Beide enthalten die gleichen Dateien:
--  Eine passende Java-Auslieferung und alle notwendigen Libraries.
--  Im Verzeichnis ``bin`` findest du ein ausführbares File mit dem Namen ``Start`` (z.B. ``Start.bat``). Damit kannst du dein Programm auf jedem Computer mit dem gleichen Betriebsystem starten.  
+### Design
+Das Design haben wir zuerst selbst in Figma erstellt. Dort haben wir die verschiedenen Seiten, Popups und Buttons definiert. Dies diente als Vorlage und Grundidee für das Design in unserer Applikation.
+Für die Übernahme des Designs aus dem Figma in Java-FX haben wir uns erlaubt, KI als Unterstützung zu nehmen. Der Aufwand, alles selbst zu machen wäre sehr gross gewesen und wir wollten uns mehr auf die Entwicklung von Java fokusieren und uns nicht ewig mit dem designen in Java-FX rumschlagen.
 
-Beispielhaftes Starten des erzeugten Programms unter Windows:
-
-    call target\App\bin\Start.bat
+### Java-Code
+Der Java-Code wurde durchgehend von uns selbst erstellt. Dafür haben wir die Programm-Vorlagen aus dem Kurs und vorherige Java-Projekte zur Unterstützung genommen.
